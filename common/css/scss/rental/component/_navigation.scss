@@ -1,0 +1,118 @@
+// ============================================
+// component/_navigation.scss - レンタルページ ナビゲーション
+// ============================================
+
+// パンくずリスト
+.breadcrumb {
+  padding: 12px 0;
+  font-size: 13px;
+  color: #888;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    list-style: none;
+
+    &::after {
+      content: '/';
+      margin-left: 4px;
+      color: #ccc;
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+  }
+
+  &__link {
+    color: $color-primary;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  &__current {
+    color: #888;
+  }
+}
+
+// ページ内タブナビゲーション
+.tab-nav {
+  display: flex;
+  border-bottom: 2px solid #e5e5e5;
+  margin-bottom: 32px;
+
+  &__item {
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+      opacity: 1;
+    }
+
+    &--active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+      font-weight: bold;
+    }
+  }
+}
+
+// ページトップボタン
+.pagetop-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background-color: $color-primary;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 500;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &:hover {
+    background-color: $color-primary-dark;
+    opacity: 1;
+  }
+
+  &::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #fff;
+    border-right: 2px solid #fff;
+    transform: rotate(-45deg) translateY(2px);
+  }
+}

@@ -1,0 +1,182 @@
+@charset "utf-8";
+
+// ============================================
+// _breakpoints.scss - レンタルページ用ブレークポイント
+// PCファースト
+//
+// $bp-pc  : 991px〜          PC
+// $bp-tb  : 641px〜990px     タブレット
+// $bp-sp2 : 641px〜800px     小タブレット・大SP
+// $bp-sp  : ～640px          スマートフォン
+//
+// 使い方:
+// @include pc  { ... }   // 991px 以上
+// @include tb  { ... }   // ～990px
+// @include sp2 { ... }   // ～800px
+// @include sp  { ... }   // ～640px
+// ============================================
+
+$bp-pc:  990px;
+$bp-tb2: 800px;
+$bp-sp:  640px;
+
+// 991px〜 : PC
+@mixin pc {
+  @media (min-width: #{$bp-pc + 1px}) {
+    @content;
+  }
+}
+
+// ～990px : タブレット以下
+@mixin tb {
+  @media (max-width: #{$bp-pc}) {
+    @content;
+  }
+}
+
+// ～800px : 小タブレット・大SP以下
+@mixin sp2 {
+  @media (max-width: #{$bp-tb2}) {
+    @content;
+  }
+}
+
+// ～640px : SP
+@mixin sp {
+  @media (max-width: #{$bp-sp}) {
+    @content;
+  }
+}
+
+// ============================================
+// ユーティリティクラス（表示・非表示制御）
+//
+// 表示制御:
+//   .u-pc      : PCのみ表示（≥991px）
+//   .u-tb      : タブレットのみ表示（641px〜990px）
+//   .u-sp      : SPのみ表示（≤640px）
+//   .u-tb-down : TB以下で表示（≤990px）
+//   .u-sp2-down: SP2以下で表示（≤800px）
+//
+// 非表示制御:
+//   .u-hide-pc  : PCで非表示（≥991px）
+//   .u-hide-tb  : TB以下で非表示（≤990px）
+//   .u-hide-sp2 : SP2以下で非表示（≤800px）
+//   .u-hide-sp  : SPで非表示（≤640px）
+// ============================================
+
+// ── 表示制御 ────────────────────────────────
+
+// PCのみ表示（TB・SP2・SP では非表示）
+.u-pc {
+  @include tb { display: none !important; }
+}
+
+// タブレットのみ表示（641px〜990px）
+.u-tb {
+  @include pc { display: none !important; }
+  @media (max-width: #{$bp-sp}) { display: none !important; }
+}
+
+// SPのみ表示（≤640px）
+.u-sp {
+  @media (min-width: #{$bp-sp + 1px}) { display: none !important; }
+}
+
+// TB以下で表示（≤990px）PCで非表示
+.u-tb-down {
+  @include pc { display: none !important; }
+}
+
+// SP2以下で表示（≤800px）PC・大TB で非表示
+.u-sp2-down {
+  @media (min-width: #{$bp-tb2 + 1px}) { display: none !important; }
+}
+
+// ── 非表示制御 ───────────────────────────────
+
+// PCで非表示（≥991px）
+.u-hide-pc  { @include pc  { display: none !important; } }
+
+// TB以下で非表示（≤990px）
+.u-hide-tb  { @include tb  { display: none !important; } }
+
+// SP2以下で非表示（≤800px）
+.u-hide-sp2 { @include sp2 { display: none !important; } }
+
+// SPで非表示（≤640px）
+.u-hide-sp  { @include sp  { display: none !important; } }
+
+// ============================================
+// ユーティリティクラス（幅制御）
+//
+// 固定幅:
+//   .u-w-full    : 100%
+//   .u-w-half    : 50%
+//   .u-w-third   : 33.333%
+//   .u-w-quarter : 25%
+//   .u-w-auto    : auto
+//
+// レスポンシブ幅（特定ブレークポイントで幅を変更）:
+//   .u-tb-full   : TB以下（≤990px）で width: 100%
+//   .u-sp2-full  : SP2以下（≤800px）で width: 100%
+//   .u-sp-full   : SP（≤640px）で width: 100%
+//
+// レスポンシブカラム（2カラム→1カラム）:
+//   .u-col-2          : 常に2カラム（50%）
+//   .u-col-2--tb-full : TB以下で1カラム（100%）
+//   .u-col-2--sp-full : SP以下で1カラム（100%）
+//
+//   .u-col-3          : 常に3カラム（33.333%）
+//   .u-col-3--tb-half : TB以下で2カラム（50%）
+//   .u-col-3--sp-full : SP以下で1カラム（100%）
+// ============================================
+
+// ── 固定幅 ───────────────────────────────────
+
+.u-w-full    { width: 100%; }
+.u-w-auto    { width: auto; }
+.u-w-half    { width: 50%; }
+.u-w-third   { width: calc(100% / 3); }
+.u-w-quarter { width: 25%; }
+
+// ── レスポンシブ 幅100% ──────────────────────
+
+// TB以下で幅100%
+.u-tb-full  { @include tb  { width: 100% !important; } }
+
+// SP2以下で幅100%
+.u-sp2-full { @include sp2 { width: 100% !important; } }
+
+// SPで幅100%
+.u-sp-full  { @include sp  { width: 100% !important; } }
+
+// ── レスポンシブ カラム制御 ──────────────────
+
+// 2カラム → TB以下で1カラム
+.u-col-2 {
+  width: 50%;
+  &--tb-full  { @include tb  { width: 100% !important; } }
+  &--sp2-full { @include sp2 { width: 100% !important; } }
+  &--sp-full  { @include sp  { width: 100% !important; } }
+}
+
+// 3カラム → 各ブレークポイントで変化
+.u-col-3 {
+  width: calc(100% / 3);
+  &--tb-half  { @include tb  { width: 50% !important; } }
+  &--tb-full  { @include tb  { width: 100% !important; } }
+  &--sp2-half { @include sp2 { width: 50% !important; } }
+  &--sp2-full { @include sp2 { width: 100% !important; } }
+  &--sp-full  { @include sp  { width: 100% !important; } }
+}
+
+// 4カラム → 各ブレークポイントで変化
+.u-col-4 {
+  width: 25%;
+  &--tb-half  { @include tb  { width: 50% !important; } }
+  &--tb-full  { @include tb  { width: 100% !important; } }
+  &--sp2-half { @include sp2 { width: 50% !important; } }
+  &--sp2-full { @include sp2 { width: 100% !important; } }
+  &--sp-full  { @include sp  { width: 100% !important; } }
+}

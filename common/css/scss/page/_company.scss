@@ -1,0 +1,123 @@
+/*===============================================================
+
+	company
+
+===============================================================*/
+
+/*-------------------------------------------------------------
+	about セクション
+-------------------------------------------------------------*/
+.about_visual {
+	margin-top: 32px;
+	img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+}
+
+.about_catchphrase {
+	text-align: center;
+	font-size: 24px;
+	font-weight: bold;
+	margin: 32px 0 20px;
+}
+
+.about_three_points {
+	display: flex;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	li {
+		flex: 1;
+		border: solid 1px #ccc;
+		text-align: center;
+		padding: 14px 8px;
+		font-size: 15px;
+		font-weight: bold;
+		box-sizing: border-box;
+	}
+}
+
+/*-------------------------------------------------------------
+	h3.title（会社案内ページ区切り見出し）
+-------------------------------------------------------------*/
+h3.title {
+	font-size: 20px;
+	font-weight: bold;
+	padding-bottom: 14px;
+	border-bottom: solid 1px #ccc;
+	margin-top: 48px;
+	margin-bottom: 0;
+}
+h3.title:first-child {
+	margin-top: 0;
+}
+
+/*-------------------------------------------------------------
+	.company_creed_list（社是・社訓）
+-------------------------------------------------------------*/
+.company_creed_list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	li {
+		padding: 6px 0;
+		line-height: 1.8;
+	}
+}
+
+/* SP：～600px */
+@media only screen and (max-width: 600px) {
+.about_catchphrase {
+	font-size: 18px;
+	margin: 24px 0 16px;
+}
+.about_three_points {
+	flex-direction: column;
+	gap: 10px;
+}
+h3.title {
+	font-size: 17px;
+	margin-top: 36px;
+}
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	.outline_list
+-------------------------------------------------------------*/
+.outline_list dl {
+	display: grid;
+	grid-template-columns: 160px 1fr;
+}
+
+.outline_list dt,
+.outline_list dd {
+	padding: 16px 0;
+	border-bottom: 1px solid #ccc;
+	box-sizing: border-box;
+}
+
+.outline_list dl {
+	border-top: 1px solid #ccc;
+}
+
+/* タブレット：～989px */
+@media screen and (max-width: 989px) {
+.outline_list dl {
+	grid-template-columns: 140px 1fr;
+}
+}	/* for tablet max-width: 989px */
+
+/* SP：～600px */
+@media only screen and (max-width: 600px) {
+.outline_list dl {
+	grid-template-columns: 100px 1fr;
+}
+.outline_list dt,
+.outline_list dd {
+	padding: 16px 20px;
+	font-size: 13px;
+}
+}	/* for SP max-width: 600px */

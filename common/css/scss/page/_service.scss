@@ -1,0 +1,68 @@
+/*===============================================================
+	
+	サービスページ テーマカラー
+	
+===============================================================*/
+
+/* DF-R */
+.page-df-r .headline_icon,
+.page-df-r table th {
+	color:#067D58;
+}
+
+/* DF-J */
+.page-df-j .headline_icon,
+.page-df-j table th {
+	color:#ba4d7d;
+}
+
+/* LIVE NET */
+.page-livenet .headline_icon,
+.page-livenet table th {
+	color:#026D96;
+}
+
+/* サイネージレンタル */
+.page-signage-rental .headline_icon,
+.page-signage-rental table th {
+	color:#a36acd;
+}
+
+/* ASC / Floor */
+.page-asc .headline_icon,
+.page-asc table th,
+.page-floor .headline_icon,
+.page-floor table th {
+	color:#026D96;
+}
+
+/* ガードマン */
+.page-guard .headline_icon,
+.page-guard table th {
+	color:#a36acd;
+}
+
+/* CMS */
+.page-cms .headline_icon,
+.page-cms table th {
+	color:#16a085;
+}
+
+/* ---- アコーディオン内 サービス画像ホバー ---- */
+.accordion_body .flor.fig figure {
+	overflow: hidden;
+
+	a {
+		display: block;
+	}
+
+	img {
+		display: block;
+		transition: transform 0.35s ease, opacity 0.25s;
+	}
+
+	a:hover img {
+		transform: scale(1.05);
+		opacity: 0.85;
+	}
+}

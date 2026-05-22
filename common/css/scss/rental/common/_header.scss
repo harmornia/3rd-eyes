@@ -1,0 +1,275 @@
+// ============================================
+// common/_header.scss - レンタルページ ヘッダー
+// 2段構成：上段（ロゴ＋会社ナビ＋CTA）、下段（メインナビ）
+// BEM記法で実装（既存クラス名は使用しない）
+// ============================================
+
+$header-top-height:    72px;
+$header-navbar-height: 48px;
+$header-total-height:  $header-top-height + $header-navbar-height;
+
+$header-sp-height: 56px;
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  // ── 上段 ────────────────────────────────────
+  &__top {
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  &__top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto 8px;
+    padding: 0 32px;
+    height: $header-top-height;
+
+    @include sp2 { padding: 0 24px; }
+    @include sp  { padding: 0 16px; height: $header-sp-height; }
+  }
+
+  // ── ロゴ ────────────────────────────────────
+  &__logo { flex-shrink: 0; }
+
+  &__logo-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    text-decoration: none;
+
+    &:hover { opacity: 0.8; }
+  }
+
+  &__logo-img {
+    height: 32px;
+    width: auto;
+    display: block;
+
+    @include sp2 { height: 28px; }
+    @include sp  { height: 24px; }
+  }
+
+  &__logo-subtitle {
+    font-size: 11px;
+    font-weight: 500;
+    color: #555;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  // ── 上段右エリア（会社ナビ＋CTA＋ハンバーガー） ──
+  &__top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  // 会社情報ナビ（991px以上のみ表示）
+  &__company-nav {
+    display: flex;
+    align-items: center;
+
+    @include tb { display: none; }
+  }
+
+  &__company-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover { color: $color-primary; opacity: 1; }
+  }
+
+  &__external-icon {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  // CTA ボタン（991px以上のみ表示）
+  &__cta-btn {
+    min-width: 200px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    background-color: $color-primary;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+
+    &:hover { background-color: $color-primary-dark; opacity: 1; }
+
+    @include tb { display: none; }
+  }
+
+  // ハンバーガーボタン（990px以下で表示）
+  &__menu-trigger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 6px;
+    padding: 0;
+
+    @include tb { display: flex; }
+  }
+
+  &__menu-bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: $color-primary;
+    border-radius: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &__menu-trigger[aria-expanded="true"] {
+    .site-header__menu-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .site-header__menu-bar:nth-child(2) { opacity: 0; }
+    .site-header__menu-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  }
+
+  // ── 下段：メインナビ（990px以下では非表示） ─────
+  &__nav-bar {
+    background: #fff;
+    padding-bottom: 4px;
+
+    @include tb { display: none; }
+  }
+
+  &__nav-bar-inner {
+    max-width: $bp-pc;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  &__nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__nav-item { list-style: none; }
+
+  &__nav-link {
+    display: block;
+    padding: 16px 24px 12px;
+    font-size: 14px;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-bottom: solid 4px #f4e228;
+      opacity: 1;
+    }
+
+    &--current {
+      border-bottom: solid 4px $color-primary;
+    }
+  }
+
+  // ── スライドナビ（990px以下で使用） ─────────────
+  &__sp-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: $color-primary;
+    z-index: 999;
+    overflow-y: auto;
+    flex-direction: column;
+
+    &[aria-hidden="false"] { display: flex; }
+  }
+
+  &__sp-nav-list {
+    margin: 0;
+    padding: $header-top-height 0 0;
+
+    @include sp { padding-top: $header-sp-height; }
+
+    li { border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+
+    a {
+      display: block;
+      padding: 20px 24px;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.2s ease;
+
+      &:hover { background: rgba(255, 255, 255, 0.1); opacity: 1; }
+    }
+  }
+
+  &__sp-nav-close {
+    display: flex;
+    justify-content: center;
+    padding: 32px 24px 48px;
+    margin-top: auto;
+  }
+
+  &__sp-nav-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 44px;
+    padding: 0 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #fff;
+      opacity: 1;
+    }
+  }
+}
+
+// ヘッダー分の上余白（コンテンツが隠れないよう）
+.l-main {
+  padding-top: $header-total-height;
+
+  @include tb { padding-top: $header-top-height; } // 下段ナビが非表示になるため
+  @include sp { padding-top: $header-sp-height; }
+}

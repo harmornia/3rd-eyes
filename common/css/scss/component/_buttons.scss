@@ -1,0 +1,413 @@
+/*===============================================================
+
+	button
+
+===============================================================*/
+
+/*-------------------------------------------------------------
+	.btns	ボタン横並び
+--------------------------------------------------------------*/
+.btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: center;
+}
+.btns .btn_youtube,
+.btns .btn_pdf {
+	width: auto;
+	margin: 0;
+}
+.btns .btn_youtube a,
+.btns .btn_pdf a {
+	width: 240px;
+	height: 64px;
+}
+
+/*-------------------------------------------------------------
+	.btns_col	ボタン縦積み
+--------------------------------------------------------------*/
+.btns.btns_col {
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+}
+.btns.btns_col .btn_youtube,
+.btns.btns_col .btn_pdf {
+	width: 100%;
+	max-width: 300px;
+}
+.btns.btns_col .btn_youtube a,
+.btns.btns_col .btn_pdf a {
+	width: 100%;
+}
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	.btns {
+		flex-direction: column;
+		width: 100%;
+		gap: 16px;
+	}
+	.btns .btn_youtube,
+	.btns .btn_pdf {
+		max-width: 100%;
+	}
+	.btns .btn_youtube a,
+	.btns .btn_pdf a {
+		width: 100%;
+		height: 72px;
+	}
+	.btn_youtube a::after {
+		top: 22px;
+		right: 24px;
+	}
+}	/* for SP max-width: 600px */
+
+.btn_cta {
+  display: flex;
+  width: 344px;
+  height: 48px;
+  border: 1px solid #11277A;
+  border-radius: 8px;
+  background: #F3DD27;
+  position: relative;
+}
+
+.btn_cta a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  font-style: bold;
+  color: #11277A;
+  text-decoration: none;
+  opacity: 1;
+  transform: rotate(0deg);
+  transition: all 0.2s ease;
+}
+
+.btn_cta:hover {
+  background: #E5C820;
+  border-color: #0A1A5C;
+}
+
+.btn_cta:hover a {
+  color: #0A1A5C;
+  text-decoration: none;
+}
+
+.btn_cta:active {
+  background: #D4B91E;
+  transform: scale(0.98);
+}
+
+.contact_cap {
+  border: 1px solid #ddd;
+  background-color: #F3F3F3;
+  text-align: center;
+  padding: 30px;
+  margin: 3rem 0;
+}
+
+.content02 p.telnumber {
+  margin: 0;
+  font-size: 3rem;
+}
+
+@media (max-width: 767px) {
+  .content02 p.telnumber {
+    font-size: 2rem;
+  }
+}
+.content02 p.telnumber a {
+  color: #fd832a;
+  text-decoration: none;
+}
+
+.content02 p.telnumber a:hover {
+  color: #fd832a;
+  text-decoration: underline;
+}
+
+/* iOSでのデフォルトスタイルをリセット */
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0;
+  -webkit-box-sizing: content-box;
+  -webkit-appearance: button;
+  appearance: button;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+input[type="submit"]::-webkit-search-decoration,
+input[type="button"]::-webkit-search-decoration {
+  display: none;
+}
+input[type="submit"]:focus,
+input[type="button"]:focus {
+  outline-offset: -2px;
+}
+
+/*-------------------------------------------------------------
+	ボタン共通ベース
+-------------------------------------------------------------*/
+.btn_blue,
+.btn_white,
+.btn_black,
+.btn_orange {
+  width: stretch;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.btn_blue a,
+.btn_blue input[type="submit"],
+.btn_white a,
+.btn_white input[type="submit"],
+.btn_black a,
+.btn_black input[type="submit"],
+.btn_orange a,
+.btn_orange input[type="submit"],
+.btn_orange button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/*-------------------------------------------------------------
+	btn_blue: 青ボタン（文字色は白）
+-------------------------------------------------------------*/
+.btn_blue a,
+.btn_blue input[type="submit"] {
+  background-color: #11277A;
+  color: #fff;
+  border-color: #11277A;
+}
+.btn_blue a:hover,
+.btn_blue input[type="submit"]:hover {
+  background-color: #fff;
+  border-color: #11277A;
+  color: #11277A;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_white: 白ボタン（文字色とボーダーは青）
+-------------------------------------------------------------*/
+.btn_white a,
+.btn_white input[type="submit"] {
+  background-color: #fff;
+  color: #11277A;
+  border-color: #11277A;
+}
+.btn_white a:hover,
+.btn_white input[type="submit"]:hover {
+  background-color: #11277A;
+  color: #fff;
+  border-color: #11277A;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_black: 黒ボタン
+-------------------------------------------------------------*/
+.btn_black a,
+.btn_black input[type="submit"] {
+  background-color: #333;
+  color: #fff;
+  border-color: #333;
+}
+.btn_black a:hover,
+.btn_black input[type="submit"]:hover {
+  background-color: #000;
+  border-color: #000;
+  color: #fff;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_orange: オレンジボタン（文字色は白）
+-------------------------------------------------------------*/
+.btn_orange a,
+.btn_orange input[type="submit"], 
+.btn_orange button {
+  background-color: #fd832a;
+  color: #fff;
+  border-color: #fd832a;
+}
+.btn_orange a:hover,
+.btn_orange input[type="submit"]:hover,
+.btn_orange button:hover {
+  background-color: #e06b18;
+  border-color: #e06b18;
+  color: #fff;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_row
+-------------------------------------------------------------*/
+.btn_row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  .btn_blue {
+    flex: 1;
+    min-width: 160px;
+    margin: 0;
+  }
+}
+
+/*-------------------------------------------------------------
+	btn_youtube
+-------------------------------------------------------------*/
+.btn_youtube {
+  max-width: 300px;
+  margin: 0 auto;
+}
+.btn_youtube a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 64px;
+  padding: 0 40px 0 20px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.4;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #11277A;
+  background-color: #fff;
+  color: #11277A;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+}
+.btn_youtube a::after {
+  content: "\f0da";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 18px;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+.btn_youtube a:hover {
+  background-color: #11277A;
+  color: #fff;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_pdf
+-------------------------------------------------------------*/
+.btn_pdf {
+  max-width: 300px;
+  margin: 0 auto;
+}
+.btn_pdf a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 76px;
+  padding: 0 20px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid #11277A;
+  background-color: #11277A;
+  color: #fff;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  span{
+    font-size: 12px;
+  }
+}
+.btn_pdf a:hover {
+  background-color: #fff;
+  border-color: #11277A;
+  color: #11277A;
+  text-decoration: none;
+}
+
+/*-------------------------------------------------------------
+	btn_cart
+-------------------------------------------------------------*/
+.btn_cart {
+  max-width: 300px;
+  margin: 0 auto;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 76px;
+    padding: 0 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #e06b18;
+    background-color: #e06b18;
+    color: #fff;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: #fff;
+      border-color: #e06b18;
+      color: #e06b18;
+      text-decoration: none;
+    }
+  }
+}
+
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+  .btn_blue,
+  .btn_white,
+  .btn_black,
+  .btn_orange {
+    width: 80%;
+    margin: 15px auto 0;
+  }
+  .btn_blue a,
+  .btn_blue input[type="submit"],
+  .btn_white a,
+  .btn_white input[type="submit"],
+  .btn_black a,
+  .btn_black input[type="submit"],
+  .btn_orange a,
+  .btn_orange input[type="submit"] {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+}	/* for SP max-width: 600px */

@@ -1,0 +1,54 @@
+// ============================================
+// component/_pagetitle.scss - レンタルページ ページタイトル
+// デフォルトテンプレートの .pagetitle 構造に準拠
+// ============================================
+
+.rental-pagetitle {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  background-image: url('../../images/rental/bg/bg_poly_blue.png');
+  background-repeat: repeat-x;
+  background-position: top center;
+  background-size: auto 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+
+  &__content {
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  &__title {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 8px 0 0;
+    letter-spacing: 0.05em;
+  }
+
+  // TB以下
+  @include tb {
+    height: 140px;
+
+    &__title { font-size: 28px; }
+  }
+
+  // SP
+  @include sp {
+    height: 90px;
+
+    &__title { font-size: 20px; }
+    &__subtitle { font-size: 12px; }
+  }
+}

@@ -1,0 +1,74 @@
+@charset "utf-8";
+
+/*===============================================================
+
+	Breakpoints
+	ブレークポイントの一括管理
+
+	$bp-tb : タブレット以下（～990px）
+	$bp-sp     : スマートフォン（～600px）
+
+	使い方:
+	@include pc {
+		...
+	}
+	@include tb {
+		...
+	}
+	@include sp {
+		...
+	}
+
+===============================================================*/
+
+$bp-tb: 990px;
+$bp-sp: 600px;
+
+@mixin pc {
+  @media (min-width: #{$bp-tb + 1px}) {
+    @content;
+  }
+}
+
+@mixin tb {
+  @media (min-width: #{$bp-sp + 1px}) and (max-width: #{$bp-tb}) {
+    @content;
+  }
+}
+
+@mixin sp {
+  @media only screen and (max-width: #{$bp-sp}) {
+    @content;
+  }
+}
+
+/*===============================================================
+
+	PC/SP/TB
+
+===============================================================*/
+/* PC向けレイアウトの指定：990px～ */
+@include pc {
+  .sp,
+  .sp_tb,
+  .tb {
+    display: none !important;
+  }
+} /* for PC min-width: 990px */
+
+/* タブレット以下 */
+@include tb {
+  .pc,
+  .sp {
+    display: none !important;
+  }
+} /* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@include sp {
+  .pc,
+  .pc_tb,
+  .tb {
+    display: none !important;
+  }
+} /* for SP max-width: 600px */

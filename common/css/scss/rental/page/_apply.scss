@@ -1,0 +1,522 @@
+// ============================================
+// page/_apply.scss - レンタルのお申込みページ
+// ============================================
+
+// ── ステータスバー ────────────────────────────
+.rnt-apply-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 0;
+
+  @include sp { gap: 6px; padding: 24px 0; }
+
+  // __item：filterのみ（clip-pathは持たせない）
+  &__item {
+    flex: 1;
+    height: 56px;
+    position: relative;
+    z-index: 0;
+
+    @include sp { height: 46px; }
+
+    // アクティブ：filterでネイビーアウトライン
+    &.is-active {
+      filter: url(#rnt-chevron-border);
+      z-index: 1;
+
+      .rnt-apply-steps__inner {
+        background: #fff;
+      }
+
+      .rnt-apply-steps__label {
+        background: $color-primary;
+        color: rgba(255, 255, 255, 0.85);
+        border-right-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .rnt-apply-steps__name {
+        color: #111;
+      }
+    }
+  }
+
+  // __inner：clip-pathで五角形に切り抜く
+  &__inner {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    background: #eceef4;
+    clip-path: polygon(
+      0% 0%,
+      calc(100% - 22px) 0%,
+      100% 50%,
+      calc(100% - 22px) 100%,
+      0% 100%
+    );
+    overflow: hidden;
+
+    @include sp {
+      clip-path: polygon(
+        0% 0%,
+        calc(100% - 16px) 0%,
+        100% 50%,
+        calc(100% - 16px) 100%,
+        0% 100%
+      );
+    }
+  }
+
+  &__label {
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #aaa;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding-left: 20px;
+
+    @include sp { width: 54px; font-size: 9px; padding-left: 12px; }
+  }
+
+  &__name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(22px + 12px) 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #555;
+
+    @include sp { font-size: 12px; padding: 0 calc(16px + 8px) 0 12px; }
+  }
+}
+
+// ── セクション・ヘッダー背景 ──────────────────
+.rnt-apply {
+
+  @include sp { padding-bottom: 56px; }
+
+  // ── 文言エリア（STEP1のみ・薄青背景内で白背景として見せる） ──
+  &__notice {padding: 32px 0 36px;
+
+    @include sp { padding: 24px 0 28px; }
+  }
+
+  &__notice-lead {
+    font-size: 18px;
+    font-weight: 700;
+    color: #cc1818;
+    margin: 0 0 20px;
+    line-height: 1.6;
+
+    @include sp { font-size: 15px; }
+  }
+
+  &__notice-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 10px;
+  }
+
+  &__notice-text {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.8;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__notice-note {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0 0;
+  }
+}
+
+// ── フォーム共通 ──────────────────────────────
+.rnt-apply-form {
+
+  &__block {
+    background-color: #eef0f8;
+  }
+
+  &__block-title {
+    display: inline-block;
+    background-color: $color-primary;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    margin-top: 40px;
+    margin-bottom: 0;
+
+    @include sp { margin-top: 28px; }
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #dde3ef;
+    min-height: 56px;
+
+    &--top {
+      align-items: flex-start;
+      padding: 16px 0;
+    }
+
+    @include sp {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+  }
+
+  &__label {
+    flex-shrink: 0;
+    width: 240px;
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 0 0;
+
+    @include tb { width: 200px; }
+    @include sp { width: 100%; font-size: 13px; padding: 0 0 6px; }
+  }
+
+  &__required {
+    display: inline-block;
+    background-color: #e53935;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    line-height: 1.4;
+  }
+
+  &__field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &--inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    @include sp { width: 100%; }
+  }
+
+  &__input {
+    width: 100%;
+    max-width: 360px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #b0bcd4;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+    appearance: none;
+
+    &--date {
+      max-width: 200px;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px rgba($color-primary, 0.15);
+    }
+
+    @include sp { max-width: 100%; }
+  }
+
+  &__textarea {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 12px;
+    border: 1px solid #b0bcd4;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 2px rgba($color-primary, 0.15);
+    }
+
+    @include sp { max-width: 100%; }
+  }
+
+  &__radio,
+  &__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+
+    input {
+      accent-color: $color-primary;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+  }
+
+  &__date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__date-label {
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+  }
+
+  &__consent {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  &__submit {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 48px;
+
+    &--confirm {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+  }
+
+  &__submit-btn {
+    display: inline-block;
+    min-width: 140px;
+    padding: 14px 32px;
+    background-color: $color-primary;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.8; }
+  }
+
+  &__back-btn {
+    display: inline-block;
+    min-width: 120px;
+    padding: 14px 32px;
+    background-color: #fff;
+    color: $color-primary;
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid $color-primary;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: $color-primary;
+      color: #fff;
+    }
+  }
+}
+
+// ── 確認画面 ──────────────────────────────────
+.rnt-apply-confirm {
+
+  // リード文エリア（白背景）
+  &__header {
+    background-color: #fff;
+    padding: 32px 0;
+
+    @include sp { padding: 24px 0; }
+  }
+
+  &__lead {
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+    margin: 0;
+
+    @include sp { font-size: 13px; }
+  }
+
+  // 確認テーブルエリア（薄青背景）
+  &__body {
+    background-color: #eef0f8;
+    padding: 40px 0 64px;
+
+    @include sp { padding: 28px 0 48px; }
+  }
+
+  &__inner {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  // 「内容確認」ラベル
+  &__block-title {
+    display: inline-block;
+    background-color: $color-primary;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 20px;
+    margin-bottom: 0;
+  }
+
+  // 項目リスト
+  &__list {
+    margin: 0 0 40px;
+    padding: 0;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid #dde3ef;
+
+    @include sp {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 0;
+    }
+  }
+
+  &__term {
+    flex-shrink: 0;
+    width: 260px;
+    font-size: 14px;
+    color: #333;
+    font-weight: 400;
+    padding: 4px 16px 4px 0;
+
+    @include tb { width: 200px; }
+    @include sp { width: 100%; font-size: 13px; padding: 0 0 4px; }
+  }
+
+  &__desc {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    padding: 4px 0;
+    min-height: 1em;
+
+    @include sp { font-size: 13px; }
+  }
+
+  // ボタンエリア
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 8px;
+
+    @include sp { gap: 16px; }
+  }
+
+  &__cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    padding: 12px 32px;
+    background-color: #fff;
+    color: $color-primary;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid $color-primary;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: $color-primary;
+      color: #fff;
+    }
+
+    @include sp { min-width: 100px; padding: 10px 20px; }
+  }
+
+  &__submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    padding: 12px 32px;
+    background-color: $color-primary;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid $color-primary;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover { opacity: 0.8; }
+
+    @include sp { min-width: 100px; padding: 10px 20px; }
+  }
+}
+
+// ── 完了画面 ──────────────────────────────────
+.rnt-apply-complete {
+  background-color: #fff;
+  padding: 80px 0 100px;
+  text-align: center;
+
+  @include sp { padding: 48px 0 64px; }
+
+  &__title {
+    font-size: 26px;
+    font-weight: 700;
+    color: $color-primary;
+    letter-spacing: 0.05em;
+    margin: 0 0 48px;
+
+    @include tb { font-size: 22px; }
+    @include sp { font-size: 18px; margin-bottom: 32px; }
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #333;
+    margin: 0;
+
+    @include sp { font-size: 13px; text-align: left; }
+  }
+}

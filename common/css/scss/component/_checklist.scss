@@ -1,0 +1,72 @@
+/*===============================================================
+	
+	checklist
+	
+===============================================================*/
+
+.checklist {
+	list-style:none;
+	padding:0;
+	margin:0;
+}
+.checklist li {
+	padding-left:30px;
+	background:url('../images/asset/icon_check.png') no-repeat left center;
+	background-size:20px auto;
+	margin-bottom:10px;
+	font-size:15px;
+	line-height:1.6;
+}
+.checklist_2col {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 32px;
+}
+.checklist_2col li {
+	width: calc(50% - 16px);
+}
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.checklist_2col li {
+	width: 100%;
+}
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	content_block	中央寄せh3見出し＋本文p のパターン
+--------------------------------------------------------------*/
+.content_block h3 {
+	font-size: 20px;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 30px;
+}
+.content_block p {
+	font-size: 16px;
+	margin-top: 32px;
+}
+.content_block:first-child p {
+	font-size: 16px;
+	margin-top: 0;
+}
+
+/*-------------------------------------------------------------
+	list_block	h3見出し＋黒丸リスト
+--------------------------------------------------------------*/
+.list_block {
+	text-align: center;
+}
+.list_block h3 {
+	font-size: 24px;
+	/* margin-bottom: 16px; */
+}
+.list_block p {
+	display: inline-block;
+	text-align: left;
+	font-size: 20px;
+	line-height: 1.6;
+}
+.list_block h3 + p {
+	margin-top: 16px;
+}

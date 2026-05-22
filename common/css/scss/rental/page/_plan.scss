@@ -1,0 +1,257 @@
+// ============================================
+// page/_plan.scss - レンタル プランページ
+// ============================================
+
+// ── セクション ────────────────────────────
+.rnt-plan {
+  padding: 72px 0;
+
+  @include tb { padding: 56px 0; }
+  @include sp { padding: 40px 0; }
+
+  // ── TOPに戻るボタンエリア ───────────────
+  &__back {
+    margin-top: 48px;
+    text-align: center;
+
+    @include sp { margin-top: 36px; }
+  }
+
+  // ── リード文 ──────────────────────────
+  &__lead {
+    width: fit-content;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+
+    // 黄色下線
+    background: linear-gradient(transparent 70%, #f5d523 70%);
+    display: inline-block;
+    padding-bottom: 2px;
+
+    // ブロック全体を中央寄せ
+    display: block;
+    text-decoration: none;
+
+    // テキスト部分に下線をつけるためspanで包む代わりにbg-imageで対応
+    background-image: linear-gradient(transparent 65%, #f5d523 65%);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.45em;
+
+    @include tb { font-size: 18px; margin-bottom: 36px; }
+    @include sp { font-size: 16px; margin-bottom: 28px; text-align: left; }
+  }
+}
+
+// ── タブUI ────────────────────────────────
+.rnt-plan-tabs {
+
+  // ── タブナビ ──────────────────────────
+  &__nav {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  // ── タブボタン共通 ─────────────────────
+  &__tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid $color-primary;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background-color: #fff;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, padding 0.15s ease;
+    position: relative;
+    z-index: 0;
+    line-height: 1.3;
+
+    // タブ間の重なり処理
+    & + & { margin-left: -1px; }
+
+    &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; }
+  }
+
+  &__tab-name {
+    font-size: 20px;
+    font-weight: 700;
+
+    @include sp { font-size: 16px; }
+  }
+
+  &__tab-period {
+    font-size: 14px;
+
+    @include sp { font-size: 12px; }
+  }
+
+  // ── タブ 選択時：共通 ─────────────────
+  &__tab.is-active {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    z-index: 2;
+    border-bottom: none;
+  }
+
+  // ── タブ 選択時：プラン別カラー ────────
+  &__tab--trial.is-active {
+    background-color: #E8EAF2;
+    color: #1a1a1a;
+    border-color: $color-primary;
+  }
+
+  &__tab--middle.is-active {
+    background-color: #8792BC;
+    color: #fff;
+    border-color: #8792BC;
+  }
+
+  &__tab--long.is-active {
+    background-color: #04134B;
+    color: #fff;
+    border-color: #04134B;
+  }
+
+  // ── パネルエリア ───────────────────────
+  &__panels {
+    border: 2px solid $color-primary;
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    min-height: 200px;
+  }
+
+  // ── 各パネル ──────────────────────────
+  &__panel {
+    display: none;
+    padding: 40px;
+
+    @include sp { padding: 20px 16px; }
+
+    &.is-active {
+      display: block;
+    }
+  }
+}
+
+// ── プランテーブル共通 ────────────────────
+.rnt-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid $color-primary;
+  margin-bottom: 20px;
+
+  th, td {
+    border: 1px solid $color-primary;
+    padding: 8px 16px;
+    text-align: center;
+    vertical-align: middle;
+
+    @include sp { padding: 10px 8px; }
+  }
+
+  th { font-size: 18px; @include sp { font-size: 16px; } }
+  td { font-size: 16px; @include sp { font-size: 14px; } }
+
+  // 背景色あり行（偶数行：カメラ2台・4台、工事初期費用）
+  &__row--alt td {
+    background-color: #E8EAF2;
+  }
+
+  // 月額料金表
+  &--price {
+    .rnt-plan-table__label {
+      text-align: center;
+      color: #1a1a1a;
+      width: 50%;
+    }
+
+    .rnt-plan-table__price {
+      width: 50%;
+      white-space: nowrap;
+
+      strong {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a1a;
+
+        @include sp { font-size: 20px; }
+      }
+    }
+
+    .rnt-plan-table__unit {
+      font-size: 13px;
+      color: #333;
+      margin-left: 2px;
+    }
+  }
+
+  // 工事費用表
+  &--cost {
+    margin-top: 24px;
+
+    thead tr th {
+      background-color: #fff;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .rnt-plan-table__head-empty {
+      background-color: #fff;
+      border: 1px solid $color-primary;
+    }
+
+    .rnt-plan-table__row-head {
+      font-weight: 700;
+      color: #1a1a1a;
+      background-color: inherit;
+    }
+
+    // 工事初期費用行のrow-head も alt背景
+    tr.rnt-plan-table__row--alt td.rnt-plan-table__row-head {
+      background-color: #E8EAF2;
+    }
+
+    .rnt-plan-table__center {
+      text-align: center;
+    }
+  }
+}
+
+// ── モニターオプション注釈 ──────────────
+.rnt-plan-note {
+  font-size: 16px;
+  color: #444;
+  margin: 0 0 24px;
+  line-height: 1.7;
+}
+
+// ── お支払い例 ────────────────────────────
+.rnt-plan-example {
+  margin-top: 20px;
+
+  &__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 4px;
+  }
+
+  &__text {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+    margin: 0;
+    padding-left: 1em;
+  }
+}

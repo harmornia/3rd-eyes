@@ -1,0 +1,98 @@
+/*-------------------------------------------------------------	
+	section_area　対応エリア	
+-------------------------------------------------------------*/
+.section_area .headline + .content {
+	/*margin-top:30px;*/
+}
+
+.area_map {
+	width:600px;
+	margin:0 auto;
+	height:auto;
+	padding:50px 0;
+}
+.section_area h3 {
+	font-size:22px;
+	margin-top:50px;
+	border-bottom: solid 1px #000;
+	padding-bottom:10px;
+}
+.section_area h3:first-child {
+	margin-top:0;
+}
+.section_area .headbar h3 {
+	font-size: inherit;
+	margin-top: 0;
+	border-bottom: none;
+	padding-bottom: 0;
+}
+.section_area .area_map + dl {
+	margin-top:0;
+}
+
+.section_index .column .title {
+	font-size:22px;
+	margin-top:40px;
+	line-height: 1.5;
+	border-bottom:1px solid #000;
+	padding-bottom:10px;
+	text-align:left;
+}
+/* ---- エリア一覧 カードホバー ---- */
+.section_index .grid_item.linkarea {
+	cursor: pointer;
+	transition: box-shadow 0.25s;
+
+	&:hover {
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	}
+
+	figure {
+		overflow: hidden;
+		margin: 0;
+
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			transition: transform 0.35s ease;
+		}
+	}
+
+	&:hover figure img {
+		transform: scale(1.05);
+	}
+
+	h3 a {
+		transition: color 0.2s;
+	}
+
+	&:hover h3 a {
+		color: #1d50a2;
+	}
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	
+.area_map {
+	width:100%;
+	padding:20px 0;
+	display:none;
+}
+.section_area h3 {
+	font-size:18px;
+	margin-top:30px;
+}
+
+.section_index .column .title {
+	font-size:18px;
+	margin-top:30px;
+	padding-bottom:5px;
+}
+}	/* for SP max-width: 600px */

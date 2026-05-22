@@ -1,0 +1,73 @@
+
+
+/*===============================================================
+	
+	特許一覧
+
+===============================================================*/
+
+table.patentlist01 {
+	border-collapse: collapse;
+	width: 100%;
+}
+.patentlist01 th,
+.patentlist01 td{
+	min-width: 160px;
+	padding: 30px 10px;
+	border: solid 1px #ccc;
+	text-align:center;
+	box-sizing:border-box;
+	font-size: 16px;
+	color:#000;
+}
+
+.patentlist01 th{
+	font-size: 18px;
+}
+.patentlist01 tr.head th {
+	background: #F7F7F7;
+}
+
+.patentlist01 tr:not(.head) th,
+.patentlist01 tr:not(.head) td{
+	text-align: left;
+}
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+		.patentlist01 .head{
+			display:none;
+	}
+	.patentlist01 {
+			width: 100%;
+	}
+	table.patentlist01 td {
+			display: block;
+			width: 100%;
+			border-bottom:none;
+	}
+	table.patentlist01 td:first-child{
+			background: #ff7bac;
+			color:#fff;
+			font-weight:bold;
+	}
+	table.patentlist01 td:before{
+			content: attr(data-label);
+			font-size: 0.7rem;
+			font-weight:bold;
+			color: #999;
+			display: block;
+	}
+	.patentlist01 tr:last-child{
+			border-bottom: solid 1px #ccc;
+	}
+	.patentlist01 th,
+	.patentlist01 td{
+		font-size: 12px;
+	}
+	.patentlist01 th.gray {
+		background: #0B308E;
+		color: #fff;
+	}
+}
+

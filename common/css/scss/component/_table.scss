@@ -1,0 +1,244 @@
+/*===============================================================
+	
+	テーブル
+	
+===============================================================*/
+table {
+	width: 700px;
+	margin: 0 auto;
+	text-align: left;
+	border-top: solid 1px rgba(0,0,0,0.2);
+	margin-top: 30px;
+}
+table th {
+	padding: 15px;
+	font-weight: bold;
+	border-bottom: solid 1px rgba(0,0,0,0.2);
+	font-size: 20px;
+	color: #1d50a2;
+}
+table td {
+	padding: 15px;
+	border-bottom: solid 1px rgba(0,0,0,0.2);
+	font-size: 20px;
+}
+table td.right {
+	text-align: right;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+table {
+	width: 100%;
+	margin: 0 auto;
+	padding: 0;
+	margin-top: 15px;
+}
+
+table th {
+	font-size: 12px;
+	line-height: 1.5;
+	width: 35%;
+	padding: 10px 0;
+}
+table td {
+	font-size: 12px;
+	line-height: 1.5;
+	padding: 10px 0;
+}
+table td.right {
+	white-space: nowrap;
+}
+table td p {
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+}	/* for SP max-width: 600px */
+
+
+
+/*-------------------------------------------------------------
+	content dl	
+-------------------------------------------------------------*/
+.content dl {
+	width: 100%;
+	overflow: hidden;
+	border-bottom: solid 1px #ddd;
+}
+.content dt {
+	width: 10em;
+	float: left;
+	padding: 24px 32px;
+	font-size: 16px;
+	font-weight: bold;
+	color: #11277A;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+}
+.content dd {
+	padding: 24px 32px;
+	padding-left: 10em;
+	border-top: solid 1px #ddd;
+	font-size: 16px;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.content dt {
+	width: 100%;
+	float: none;
+	padding: 16px 0;
+	font-weight: bold;
+	border-top: solid 1px #ddd;
+}
+.content dd {
+	padding: 0px 0 15px 0;
+	border-top: solid 0px #ddd;
+	line-height: 1.5;
+}
+
+
+}	/* for SP max-width: 600px */
+
+
+
+
+
+
+
+
+
+
+
+
+.section_dfm_spec .content dt {
+	width: 12em;
+}
+.section_dfm_spec .content dd {
+	padding-left: 12em;
+}
+
+
+/*-------------------------------------------------------------
+	spec_table：製品仕様テーブル
+-------------------------------------------------------------*/
+.spec_table {
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: collapse;
+	margin-top: 0;
+
+	thead th {
+		padding: 12px 20px;
+		font-size: 12px;
+		font-weight: bold;
+		color: #11277A;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		border-left: 1px solid #ddd;
+		box-sizing: border-box;
+		overflow-wrap: break-word;
+
+		&:first-child {
+			width: 30%;
+		}
+		&:first-child,
+		&:nth-child(2) {
+			border-left: none;
+		}
+	}
+
+	tbody {
+		th[scope="row"] {
+			width: 30%;
+			padding: 20px;
+			font-size: 15px;
+			font-weight: bold;
+			color: #11277A;
+			border-top: 1px solid #ddd;
+			vertical-align: top;
+			box-sizing: border-box;
+			overflow-wrap: break-word;
+		}
+
+		td {
+			padding: 20px;
+			font-size: 15px;
+			border-top: 1px solid #ddd;
+			border-left: 1px solid #ddd;
+			vertical-align: top;
+			overflow-wrap: break-word;
+		}
+		td:first-of-type {
+			border-left: none;
+		}
+	}
+}
+
+/* PC向けレイアウトの指定：990px～ */
+@media only screen and (min-width: 990px) {
+.spec_table {
+	thead th:first-child { width: 260px; }
+	tbody th[scope="row"] { width: 260px; }
+}
+}
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.spec_table {
+	thead th {
+		padding: 8px 10px;
+		&:first-child { width: 120px; }
+	}
+	tbody {
+		th[scope="row"] {
+			width: 120px;
+			padding: 10px 8px;
+			font-size: 12px;
+		}
+		td {
+			padding: 10px 8px;
+			font-size: 12px;
+			line-height: 1.5;
+		}
+	}
+}
+}	/* for SP max-width: 600px */
+
+
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+.section_dfm_spec .content dt {
+	width: 100%;
+	float: none;
+	padding: 16px 0;
+	font-weight: bold;
+	border-top: solid 1px #ddd;
+}
+
+.section_dfm_spec .content dd {
+	padding: 0px 0 15px 0;
+	border-top: solid 0px #ddd;
+	line-height: 1.5;
+}
+
+
+}	/* for SP max-width: 600px */

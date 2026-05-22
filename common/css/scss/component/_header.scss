@@ -1,0 +1,487 @@
+/*===============================================================
+	
+	ヘッダ
+	
+===============================================================*/
+
+
+/* PC */
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1000;
+	background: #fff;
+	border-bottom: 1px solid #F5F5F5;
+}
+.header_top_row {
+	position:relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 24px 0;
+
+	.logo img{
+		height: 40px;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+	}
+
+	.navlist {
+		display: flex;
+		margin-right: 32px;
+
+		li a {
+			display: block;
+			padding:8px 24px;
+		}
+	}
+
+	.header_cart_btn {
+		height: 48px;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+		padding: 0 20px;
+		margin-right: 12px;
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: bold;
+		color: #fff;
+		border: 1px solid #e06b18;
+		border-radius: 8px;
+		background-color: #e06b18;
+		transition: background-color 0.2s ease, color 0.2s ease;
+		white-space: nowrap;
+
+		i {
+			font-size: 18px;
+		}
+
+		&:hover {
+			background-color: #c8550f;
+			color: #fff;
+			text-decoration: none;
+		}
+	}
+
+	.btn_blue {
+		width: 160px;
+		height: 48px;
+		margin: 0;
+
+		a {
+			height: 100%;
+			padding: 0;
+		}
+	}
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1000;
+}
+.header_top_bar {
+}
+.header_top_row .nav {
+	display: none;
+}
+.header_top_row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 24px;
+
+	.logo img{
+		height: 40px;
+	}
+}
+
+/* タブレット CTA ボタン */
+.header_cta_btns {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.header_cta_btns .header_cart_btn {
+	height: 40px;
+	padding: 0 16px;
+	font-size: 13px;
+	gap: 6px;
+}
+.header_cta_btns .btn_blue {
+	height: 40px;
+	width: 120px;
+	font-size: 13px;
+}
+.header_cta_btns .btn_blue a {
+	height: 100%;
+	padding: 0;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	.header_cta_btns .header_cart_btn,
+	.header_cta_btns .btn_blue {
+		display: none;
+	}
+}	/* for SP max-width: 600px */
+
+/*===============================================================
+	
+	SP 固定下部バー
+	
+===============================================================*/
+.fixed_bottom_bar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	background: #fff;
+	border-top: 1px solid #e5e5e5;
+	display: flex;
+	justify-content: space-around;
+	padding: 8px 0;
+	box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+}
+.fixed_bottom_bar a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	text-decoration: none;
+	color: #000;
+	font-size: 12px;
+	font-weight: 500;
+	padding: 8px 16px;
+	border-radius: 6px;
+	transition: all 0.2s ease;
+}
+.fixed_bottom_bar a:hover {
+	background: #f5f5f5;
+}
+.fixed_bottom_bar .cart_btn i {
+	color: #e06b18;
+	font-size: 16px;
+}
+.fixed_bottom_bar .contact_btn i {
+	color: #1d50a2;
+	font-size: 16px;
+}
+
+/* SP でコンテンツ下部に余白 */
+@media only screen and (max-width: 600px) {
+	.section_wrp {
+		padding-bottom: 60px;
+	}
+}
+
+/*===============================================================
+	
+	header_nav
+	
+===============================================================*/
+.header_nav_bar {
+	width:100%;
+	position:relative;
+	background:#fff;
+	z-index:999;
+	box-shadow:0 5px 3px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	header_nav	
+-------------------------------------------------------------*/
+.header_nav {
+	position:relative;
+	padding-bottom: 4px;
+}
+.header_nav .navlist {
+	width:100%;
+	overflow:hidden;
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 24px;
+
+	li a {
+		display:block;
+		text-align:center;
+		font-size:14px;
+		padding: 16px 0 12px;
+		text-decoration:none;
+		color:#000;
+		border-bottom: solid 4px transparent;
+		&:hover {
+			border-bottom:solid 4px #f4e228;
+		}
+	}
+}
+.header_nav .navlist li.current a {
+	border-bottom:solid 4px #1d50a2;
+}
+.header_nav .navlist li.active a {
+	border-bottom:solid 3px #f4e228;
+}
+.header_nav .navlist li .subnav {
+	display:none;
+	position:absolute;
+	top:60px;
+	left:0;
+	width:100%;
+	padding:30px;
+	background:#fff;
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+}
+.header_nav .navlist li .subnav li {
+	width:33%;
+	float:left;
+}
+.header_nav .navlist li .subnav li a {
+	text-align:left;
+	background-image:url(../images/asset/txtlink_arw.png);
+	background-repeat:no-repeat;
+	background-position:left center;
+	padding-left:16px;
+	font-size:14px;
+	line-height:40px;
+	border:0;
+	color:#000;
+}
+.header_nav .navlist li .subnav li a:hover {
+	border:0;
+	color:#6d6886;
+}
+.header_nav .navlist li .subnav li.blank_link a {
+	text-align:left;
+	background-image:url(../images/asset/txtlink_arw.png);
+	background-image:url(../images/asset/icon-blank-nav.gif);
+	background-repeat:no-repeat;
+	background-position:left center;
+	padding-left:16px;
+	font-size:14px;
+	line-height:40px;
+	border:0;
+	color:#000;
+}
+
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.header_nav_bar .header_nav {
+	display:none;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+/*-------------------------------------------------------------
+	subnav	
+-------------------------------------------------------------*/
+.subnav .icon {
+	margin-left:5px;
+	font-weight:bold;
+}
+.header_nav_bar .subnav .icon {
+	color:#6d6886;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+
+
+/*===============================================================
+	
+	MENU
+	
+===============================================================*/
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.menu_bg {
+	background:#1d50a2;
+	position:fixed;
+	z-index:998;
+	top:0;
+	left:0;
+}
+.menu .menu_nav {
+	background:#1d50a2;
+	position:fixed;
+	top:72px;
+	width:100%;
+	z-index:999;
+}
+.menu .navlist {
+	width:100%;
+	overflow:hidden;
+}
+.menu .navlist li a {
+	width:100%;
+	font-weight:bold;
+	display:block;
+	border-top:solid 1px rgba(255,255,255,0.1);
+	border-bottom:solid 1px rgba(0,0,0,0.2);
+	font-size:18px;
+	line-height:50px;
+	text-decoration:none;
+	padding:0 20px;
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	color:#fff;
+	position:relative;
+}
+.menu .navlist li.has_subnav > a::after {
+	content:'';
+	position:absolute;
+	right:22px;
+	top:50%;
+	width:10px;
+	height:10px;
+	border-top:2px solid rgba(255,255,255,0.8);
+	border-right:2px solid rgba(255,255,255,0.8);
+	transform:translateY(-50%) rotate(45deg);
+	transition:transform 0.2s ease;
+}
+.menu .navlist li.has_subnav.open > a::after {
+	transform:translateY(-50%) rotate(135deg);
+}
+.menu .navlist li .subnav {
+	display:none;
+}
+.menu .navlist li .subnav li a {
+	font-weight:normal;
+	font-size:14px;
+	line-height:40px;
+	padding:0 20px 0 40px;
+	color:#1d50a2;
+	background:#fff;
+	border-bottom:solid 1px rgba(0,0,0,0.1);
+	background-image:url(../images/asset/sp_subnav_arw.png);
+	background-position:left center;
+	background-repeat:no-repeat;
+	background-size:40px 40px;
+}
+.menu .navlist li .subnav li.blank_link a {
+	background-image:url(../images/asset/sp_subnav_blank.png);
+	background-size:40px 40px;
+}
+
+
+.menu .closebtn {
+	border-top:solid 1px rgba(255,255,255,0.1);
+	padding:30px 0;
+}
+.menu .closebtn a {
+	display:block;
+	border:solid 1px rgba(255,255,255,0.5);
+	border-radius:5px;
+	width:100px;
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	color:#fff;
+	text-align:center;
+	margin:0 auto;
+	text-decoration:none;
+	line-height:40px;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	menu-trigger
+-------------------------------------------------------------*/
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.menu-trigger,
+.menu-trigger span {
+	display: inline-block;
+	transition: all .3s;
+	box-sizing: border-box;
+}
+.menu-trigger {
+	position: relative;
+	width: 30px;
+	height: 20px;
+}
+.menu-trigger span {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 1px;
+	background-color: #000;
+	border-radius: 2px;
+}
+.menu-trigger span:nth-of-type(1) {
+	top: 0;
+}
+.menu-trigger span:nth-of-type(2) {
+	top: 10px;
+}
+.menu-trigger span:nth-of-type(3) {
+	bottom: 0;
+}
+/* animation */
+.menu-trigger.active span:nth-of-type(1) {
+	-webkit-transform: translateY(10px) rotate(-45deg);
+	transform: translateY(10px) rotate(-45deg);
+	-moz-transform: translateY(10px) rotate(-45deg);
+	-ms-transform: translateY(10px) rotate(-45deg);
+}
+.menu-trigger.active span:nth-of-type(2) {
+	opacity: 0;
+	-webkit-transform: translateY(0) rotate(180deg);
+	transform: translateY(0) rotate(45deg);
+	-moz-transform: translateY(0) rotate(45deg);
+	-ms-transform: translateY(0) rotate(45deg);
+}
+.menu-trigger.active span:nth-of-type(3) {
+	-webkit-transform: translateY(-10px) rotate(45deg);
+	transform: translateY(-10px) rotate(45deg);
+	-moz-transform: translateY(-10px) rotate(45deg);
+	-ms-transform: translateY(-10px) rotate(45deg);
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+
+

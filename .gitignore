@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# SCSS コンパイル中間ファイル
+common/css/scss/*.css.map
+common/css/rental.css.map

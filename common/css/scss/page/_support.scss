@@ -1,0 +1,99 @@
+/*-------------------------------------------------------------	
+	section_support　サポート	
+------------------------------------------------------------*/
+
+.full_list {
+	width:102.8571%;
+}
+.full_list li {
+	float:left;
+	margin-top:20px;
+	width:22.2222%;
+	margin-right:2.7777%;
+	border:1px solid #ccc;
+	padding:15px 0;
+	font-weight:normal;
+	text-align:center;
+	-webkit-box-sizing:border-box;
+	box-sizing:border-box;
+	background-image: url(../images/asset/bg_graytile.jpg);
+	background-position: top center;
+	background-repeat: repeat;
+	font-size:20px;
+}
+.full_list li:first-child {
+	margin-left:0;
+}
+.section_support h3 {
+	margin-top:50px;
+	text-align:center;
+	font-size:20px;
+}
+.section_support_spot h4 {
+}
+.section_support .notes {
+	margin-top:40px;
+}
+.section_support dl {
+	margin-top:30px;
+}
+.section_support dt {
+	font-weight:bold;
+	color: #1d50a2;
+}
+.section_support dt.dt2 {
+	width:20em;
+}
+.section_support dd.dd2 {
+	padding-left:20em;
+}
+.section_support dd {
+	text-align:right;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.full_list li {
+	font-size:16px;
+}
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	
+
+.full_list li {
+	width:47.2221%;
+	margin-right:2.7777%;
+	margin-top:10px;
+	font-size:14px;
+}
+.section_support h3 {
+	margin-top:30px;
+	font-size:14px;
+}
+.section_support_spot h4 {
+	font-size:14px;
+}
+.section_support .notes {
+	margin-top:20px;
+}
+.section_support dl {
+	margin-top:10px;
+}
+.section_support dt {
+	width:auto;
+}
+.section_support dd {
+	width:auto;
+	text-align:left;
+}
+.section_support dt.dt2 {
+	width:auto;
+}
+.section_support dd.dd2 {
+	padding-left:0;
+}
+}	/* for SP max-width: 600px */
+

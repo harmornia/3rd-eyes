@@ -1,0 +1,273 @@
+/*===============================================================
+	
+	card
+	
+===============================================================*/
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+
+	h3 a,
+	h4 a {
+		text-decoration:none;
+		color:#000;
+	}
+
+	h3 {
+		font-size:18px;
+		text-align:center;
+		margin:0 auto;
+		
+		.underline {
+			border-bottom:solid 2px #000;
+			padding-bottom:10px;
+			font-weight:bold;
+		}
+	}
+
+	p {
+		height: 100%;
+		line-height:1.8;
+	}
+}
+
+/*===============================================================
+	
+	linkarea
+	
+===============================================================*/
+
+.linkarea h3 {
+	font-size:18px;
+	text-align:center;
+	margin:0 auto;
+	margin-top:20px;
+}
+
+.linkarea h3 a,
+.linkarea h4 a {
+	text-decoration:none;
+	color:#000;
+}
+.linkarea p {
+	height: 100%;
+	margin-top:25px;
+	line-height:1.6;
+}
+
+/* link	*/
+.linkarea_hover h3 a,
+.linkarea_hover h4 a,
+.linkarea.hover h3 a,
+.linkarea.hover h4 a,
+.card.hover h3 a,
+.card.hover h4 a {
+	color:#6d6886;
+}
+.linkarea_hover h3 .underline,
+.linkarea.hover h3 .underline,
+.card.hover h3 .underline {
+	border-bottom:solid 2px #6d6886;
+}
+.linkarea.haslink.hover img,
+.card.haslink.hover img {
+	opacity:0.8;
+}
+.linkarea.nolink h3 a,
+.card.nolink h3 a {
+	color:#000;
+}
+.linkarea.nolink h3 .underline,
+.card.nolink h3 .underline {
+	border-bottom:solid 2px #ddd;
+	border-bottom:solid 0px #ddd;
+}
+.linkarea.nolink p,
+.card.nolink p {
+	margin-top:20px;
+	line-height:1.6;
+}
+.haslink {
+	cursor:pointer;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.linkarea h3,
+.card h3 {
+	font-size:14px;
+	text-align:center;
+	margin:0 auto;
+	margin-top:20px;
+}
+.linkarea h3 a,
+.linkarea h4 a,
+.card h3 a,
+.card h4 a {
+	text-decoration:none;
+	color:#000;
+}
+.linkarea p,
+.card p {
+	font-size:12px;
+	margin-top:20px;
+}
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.linkarea h3,
+.card h3 {
+	font-size:20px;
+	margin-top:16px;
+}
+.linkarea h3 .underline,
+.card h3 .underline {
+	padding-bottom:2px;
+}
+.linkarea p,
+.card p {
+	margin-top:10px;
+	line-height:1.5;
+}
+.linkarea.nolink p,
+.card.nolink p {
+	font-size:16px;
+	margin-top:8px;
+}
+.linkarea.haslink.hover img,
+.card.haslink.hover img {
+	opacity:1;
+}
+
+}	/* for SP max-width: 600px */
+
+/*===============================================================
+	
+	linkarea sp_hover
+	
+===============================================================*/
+.linkarea .fitimg,
+.card .fitimg {
+	position:relative;
+	display:block;
+}
+.linkarea img,
+.card img {
+	width:100%;height:auto;
+}
+.linkarea .hover_mask,
+.linkarea .hover_line,
+.card .hover_mask,
+.card .hover_line {
+	opacity:0;
+	transition: all .2s;
+}
+.linkarea .hover_mask,
+.card .hover_mask {
+	position:absolute;
+	top:0;
+	left:0;
+	display:block;
+	background:rgba(0,0,0,0.5);
+	z-index:10;
+	-webkit-transform:scaleX(0.5) scaleY(0.5);
+	transform:scaleX(0.5) scaleY(0.5);
+	-moz-transform: scaleX(0.5) scaleY(0.5);
+	-ms-transform: scaleX(0.5) scaleY(0.5);
+}
+.linkarea .hover_line,
+.card .hover_line {
+	position:absolute;
+	top:0; left:0; right:0; bottom:0;
+	margin:auto;
+	display:block;
+	width:25px;
+	height:2px;
+	background:#fff;
+	z-index:11;
+}
+.linkarea .hover_line_h,
+.card .hover_line_h {
+	-webkit-transform:rotate(-90deg);
+	transform:rotate(-90deg);
+	-moz-transform: rotate(-90deg);
+	-ms-transform: rotate(-90deg);
+}
+.linkarea_hover .hover_mask,
+.linkarea_hover .hover_line {
+	opacity:1;
+}
+.linkarea_hover .hover_mask,
+.linkarea_hover .hover_line_h {
+	-webkit-transform:scaleX(1) scaleY(1) rotate(0deg);
+	transform:scaleX(1) scaleY(1) rotate(0deg);
+	-moz-transform:scaleX(1) scaleY(1) rotate(0deg);
+	-ms-transform:scaleX(1) scaleY(1) rotate(0deg);
+}
+.linkarea_hover .hover_line_v {
+	-webkit-transform:rotate(90deg);
+	transform:rotate(90deg);
+	-moz-transform: rotate(90deg);
+	-ms-transform: rotate(90deg);
+}
+
+/* arw版　override **/
+.linkarea.linkarea_arw .hover_line,
+.card.linkarea_arw .hover_line {
+	left:auto; right:40px; top:0; bottom:0;
+	margin:auto;
+	display:block;
+	width:20px;
+	height:2px;
+	background:#fff;
+	z-index:11;
+}
+.linkarea.linkarea_arw .hover_line_h,
+.linkarea.linkarea_arw .hover_line_V,
+.card.linkarea_arw .hover_line_h,
+.card.linkarea_arw .hover_line_V {
+	-webkit-transform:rotate(0deg);
+	transform:rotate(0deg);
+	-moz-transform: rotate(0deg);
+	-ms-transform: rotate(0deg);
+}
+.linkarea_hover.linkarea_arw .hover_line_h {
+	right:18px;
+	-webkit-transform:rotate(45deg) translateY(-10px);
+	transform:rotate(45deg) translateY(-10px);
+	-moz-transform: rotate(45deg) translateY(-10px);
+	-ms-transform: rotate(45deg) translateY(-10px);
+}
+.linkarea_hover.linkarea_arw .hover_line_v {
+	right:18px;
+	-webkit-transform:rotate(-45deg) translateY(10px);
+	transform:rotate(-45deg) translateY(10px);
+	-moz-transform: rotate(-45deg) translateY(10px);
+	-ms-transform: rotate(-45deg) translateY(10px);
+}
+/* arw版　overrideここまで */
+
+/* タブレット以下 */
+@media screen and (max-width: 940px) {
+
+}	/* for tablet max-width: 940px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+
+}	/* for SP max-width: 600px */
+
+/*===============================================================
+	
+	linkarea
+	
+===============================================================*/
+
+.linkarea img.auto,
+.card img.auto {
+	width: auto;
+	height: auto;
+}

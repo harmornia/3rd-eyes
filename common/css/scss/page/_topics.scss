@@ -1,0 +1,40 @@
+
+/*===============================================================
+
+	お知らせ一覧ページ
+
+===============================================================*/
+.section_news .content dl {
+	display: grid;
+	grid-template-columns: 8em 1fr;
+	border-top: solid 1px #ddd;
+	margin-top: 0;
+}
+.section_news .content dt {
+	padding: 24px 0;
+	border-bottom: solid 1px #ddd;
+	font-size: 14px;
+	font-weight: bold;
+	color: #11277A;
+}
+.section_news .content dd {
+	padding: 24px 0;
+	border-bottom: solid 1px #ddd;
+	font-size: 14px;
+	a {
+		color: #000;
+		text-decoration: none;
+		&:hover { color: #1d50a2; }
+	}
+}
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.section_news .content dl {
+	grid-template-columns: 7em 1fr;
+}
+.section_news .content dt,
+.section_news .content dd {
+	font-size: 13px;
+}
+}	/* for SP max-width: 600px */

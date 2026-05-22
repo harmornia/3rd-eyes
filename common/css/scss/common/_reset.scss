@@ -1,0 +1,90 @@
+/*===============================================================
+
+	2016/5/2
+
+===============================================================*/
+/* 初期化
+----------------------------------------------------------------*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  line-height:1.8;
+  vertical-align: baseline;
+  outline: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+input, textarea {
+  margin: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+td,th {
+  font-style: normal;
+  font-weight: normal;
+}
+
+caption, th, td {
+  text-align: left;
+  vertical-align: top;
+}
+
+img {
+  border: 0;
+  vertical-align: middle;
+  border-style: none;
+}
+
+ul, li {
+  list-style: none;
+}
+
+option {
+  padding-right: 1em;
+}
+
+address, caption {
+  font-style: normal;
+  font-weight: normal;
+}
+
+a {
+  outline: none;
+  text-decoration: underline;
+}
+
+a:focus {
+  outline: none;
+}
+
+ul a, li a {
+  zoom: 1;
+}
+

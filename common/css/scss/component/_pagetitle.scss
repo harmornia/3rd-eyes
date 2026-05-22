@@ -1,0 +1,330 @@
+/*===============================================================
+	
+	pagetitle
+	
+===============================================================*/
+.pagetitle {
+	width:100%;
+	height: 180px;
+	position:relative;
+	background-color:#46435b;
+	background-image:url('../images/bg/bg_poly_blue.png');
+	background-repeat:repeat-x;
+	background-position:top center;
+	background-size: auto 100%;
+	text-align:center;
+	align-content: center;
+	color:#fff;
+}
+.pagetitle_content {
+	width:100%;
+	margin:0 auto;
+}
+.pagetitle_illust {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    height: auto;
+    width: 240px;
+}
+.pagetitle .title {
+	font-size:40px;
+	line-height:1.2;
+	font-weight:bold;
+}
+
+.pagetitle {
+	.type {
+		font-size:25px;
+		line-height:1.2;
+		font-weight:bold;
+	}
+	.type + .title {
+		font-size:56px;
+		margin-top:24px;
+	}
+	.subtitle {
+		margin:20px auto 0;
+
+		.inner {
+			font-size:25px;
+			line-height:1.2;
+			font-weight:bold;
+			background:#fff;
+			color:#333;
+			display:inline;
+			padding:10px 20px;
+		}
+	}
+	.read {
+		font-size:15px;
+		line-height:1.5;
+		margin-top:20px;
+	}
+}
+
+.pagetitle .caption {
+	font-size:18px;
+	line-height:1.5;
+	margin-top:10px;
+	font-weight:bold;
+}
+
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.pagetitle .title {
+	font-size:40px;
+}
+
+.pagetitle {
+	.type {
+		font-size:20px;
+	}
+	.type + .title {
+		font-size:36px;
+		margin-top:24px;
+	}
+	.subtitle {
+		width: 480px;
+		margin-top:20px;
+
+		.inner {
+			display:inline-block;
+			font-size:18px;
+			padding:10px 20px;
+		}
+	}
+	.read {
+		font-size:15px;
+		margin-top:20px;
+	}
+}
+
+.pagetitle .caption {
+	font-size:18px;
+	margin-top:10px;
+}
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.pagetitle {
+	height: 80px;
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	background-size:auto 100%;
+}
+.pagetitle .title {
+	font-size:20px;
+}
+.pagetitle {
+	.type {
+		font-size:14px;
+	}
+	.type + .title {
+		font-size:min(28px, 7vw);
+		margin-top:18px;
+	}
+	.subtitle {
+		width:unset;
+		margin-top:15px;
+		
+		.inner {
+			display:inline-block;
+			font-size:14px;
+		}
+		.inner + .inner {
+			display:inline-block;
+			padding:0;
+		}
+	}
+	.read {
+		font-size:12px;
+		margin-top:16px;
+	}
+}
+
+.pagetitle .caption {
+	font-size:14px;
+	line-height:1.5;
+	margin-top:5px;
+	font-weight:bold;
+}
+
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	ページ別pagetitleスタイル
+--------------------------------------------------------------*/
+
+.page-df-j .pagetitle,
+.page-livenet .pagetitle,
+.page-df-m .pagetitle,
+.page-signage-rental .pagetitle,
+.page-guard .pagetitle,
+.page-asc .pagetitle,
+.page-cms .pagetitle,
+.page-floor .pagetitle {
+	height: 400px;
+}
+
+/* DF-R */
+.page-df-r .pagetitle {
+	background-color:#067D58;
+	background-image:url(../images/bg/bg_poly_green.png);
+}
+.page-df-r .pagetitle .subtitle .inner {
+	color:#067D58;
+	display:flex;
+	text-align:center;
+	justify-content:center;
+}
+
+/* DF-J */
+.page-df-j .pagetitle {
+	background-color:#ba4d7d;
+	background-image:url(../images/bg/bg_poly_pink.png);
+}
+.page-df-j .pagetitle .subtitle .inner {
+	color:#ba4d7d;
+}
+.page-df-j .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* サイネージレンタル */
+.page-signage-rental .pagetitle {
+	background-color:#a36acd;
+	background-image:url(../images/bg/bg_poly_purple.png);
+}
+.page-signage-rental .pagetitle .subtitle .inner {
+	color:#a36acd;
+}
+.page-signage-rental .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* ガードマン */
+.page-guard .pagetitle {
+	background-color:#a36acd;
+	background-image:url(../images/bg/bg_poly_purple.png);
+}
+.page-guard .pagetitle .subtitle .inner {
+	color:#a36acd;
+}
+.page-guard .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* DF-M */
+.page-df-m .pagetitle {
+	background-color:#598ec3;
+	background-image:url(../images/bg/bg_poly_blue.png);
+}
+.page-df-m .pagetitle .subtitle .inner {
+	color:#598ec3;
+}
+.page-df-m .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* LIVE NET */
+.page-livenet .pagetitle {
+	background-color:#026D96;
+	background-image:url(../images/bg/bg_poly_blue.png);
+}
+.page-livenet .pagetitle .subtitle .inner {
+	color:#026D96;
+}
+.page-livenet .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* ASC */
+.page-asc .pagetitle {
+	background-color:#16a085;
+	background-image:url(../images/bg/bg_poly_teal.png);
+}
+.page-asc .pagetitle .subtitle .inner {
+	color:#026D96;
+}
+.page-asc .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* CMS */
+.page-cms .pagetitle {
+	background-color:#16a085;
+	background-image:url(../images/bg/bg_poly_teal.png);
+}
+.page-cms .pagetitle .subtitle .inner {
+	color:#16a085;
+}
+.page-cms .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* Floor */
+.page-floor .pagetitle {
+	background-color:#16a085;
+	background-image:url(../images/bg/bg_poly_teal.png);
+}
+.page-floor .pagetitle .subtitle .inner {
+	color:#026D96;
+}
+.page-floor .pagetitle .type + .title {
+	font-size:60px;
+}
+
+/* 共通レスポンシブ */
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.pagetitle_illust {
+	display:none;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.page-df-j .pagetitle .type + .title,
+.page-livenet .pagetitle .type + .title,
+.page-df-m .pagetitle .type + .title,
+.page-signage-rental .pagetitle .type + .title,
+.page-guard .pagetitle .type + .title,
+.page-asc .pagetitle .type + .title,
+.page-cms .pagetitle .type + .title,
+.page-floor .pagetitle .type + .title {
+	font-size:28px;
+}
+.page-signage-rental .pagetitle .type + .title,
+.page-guard .pagetitle .type + .title {
+	font-size:25px;
+}
+}	/* for SP max-width: 600px */
+
+/*===============================================================
+	
+	headbar
+	
+===============================================================*/
+.headbar {
+    background-color: #11277A;
+    padding: 16px 24px;
+    color: #fff;
+    margin-top: 40px;
+}
+
+.headline + .headbar,
+.headbar:first-child {
+    margin-top: 0;
+}
+
+.headbar + .content {
+    margin-top: 20px;
+}
+
+.section .section_inner:has(.headbar) {
+	margin-top: 0;
+}

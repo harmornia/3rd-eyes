@@ -1,0 +1,437 @@
+/*===============================================================
+
+	mainvisual
+
+===============================================================*/
+.mainvisual {
+  height: 520px;
+  margin: 0 auto;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.mainvisual_content {
+  max-width: 990px;
+  height: -webkit-fill-available;
+  margin: 0 auto;
+  padding: 80px 0;
+  position: relative;
+}
+
+.mainvisual_group {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+
+  .badges {
+    display: flex;
+    gap: 16px;
+  }
+
+  .badge {
+    width: 160px;
+    height: auto;
+  
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+}
+
+.mainvisual_title {
+    font-family: Noto Sans JP;
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #fff;
+    margin-left: 32px;
+
+  span {
+    font-size: calc(56em / 96);
+  }
+}
+
+
+/* for tablet max-width: 990px */
+/* タブレット以下 */
+@media (max-width: 990px) {
+  .mainvisual{
+    height: fit-content;
+  }
+
+  .mainvisual_content {
+    padding: 8vw 0;
+  }
+.mainvisual_group{
+  gap: 3.2vw;
+    .btn_cta {
+      width: 34.4vw;
+      height: 4.8vw;
+    }
+  }
+  .mainvisual_title {
+    font-size: 9.6vw;
+  }
+}
+
+/* for mobile max-width: 768px */
+/* スマートフォン以下 */
+@media screen and (max-width: 768px) {
+  .mainvisual {
+    width: 100%;
+    height: 660px;
+  }
+
+  .mainvisual_content {
+    max-width: 358px;
+    padding: 260px 0 20px;
+  }
+
+  .mainvisual_group{
+    width: 100%;
+    gap: 32px;
+
+    .badges {
+      display: flex;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      width: 160px;
+      height: auto;
+    }
+
+    .btn_cta {
+      width: 342px;
+      height: 60px;
+      font-size: 20px;
+    }
+  }
+
+    .mainvisual_title{
+      width: 100%;
+      font-size: 64px;
+      white-space: nowrap;
+      margin-left: 0;
+
+      span {
+        font-size: 46px;
+      }
+    }
+} /* for tablet max-width: 990px */
+
+/*===============================================================
+
+	con-cta
+
+===============================================================*/
+
+.section .content.con-cta {
+  .bg-blue01 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    margin-bottom: 40px;
+  }
+  img {
+      width: 100%;
+  }
+  .btn_cta {
+    margin: 0 auto;
+  }
+}
+@media screen and (max-width: 990px) {
+  .section .content.con-cta {
+    width: fit-content;
+  }
+}
+@media screen and (max-width: 768px) {
+  .section .content.con-cta {
+    .bg-blue01 {
+      padding: 32px 24px;
+      margin-bottom: 40px;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .btn_cta {
+      width: 100%;
+      height: 60px;
+      margin: 0 auto;
+    }
+  }
+}
+
+/*===============================================================
+
+.section_banner
+
+===============================================================*/
+
+.section_banner .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+/*-------------------------------------------------------------
+	bnr_list
+-------------------------------------------------------------*/
+.section_banner .bnr_list{
+  width:560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+
+  img {
+    width: 100%;
+    height:auto;
+  }
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.section_banner .bnr_list{
+  width:100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  img {
+    width:100%;
+    height:auto;
+  }
+}
+}	/* for SP max-width: 600px */
+
+
+/*-------------------------------------------------------------
+	ssaj_link 日本防犯設備協会へのリンク
+-------------------------------------------------------------*/
+.ssaj_link {
+  font-size: 16px;
+	border:solid 1px #11277A;
+  background-color: #fff;
+	padding:24px 48px;
+}
+
+.ssaj_link .btn_blue{
+  margin:20px auto 0;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.ssaj_link {
+  height: fit-content;
+  padding: 24px;
+}
+
+.ssaj_link .txtlink a{
+  width: fit-content;
+}
+}	/* for SP max-width: 600px */
+
+
+/*===============================================================
+	
+	section_top_topics
+	
+===============================================================*/
+.section_top-topics .left {
+	float:left;
+	width:64.89%;
+}
+.section_top_topics .topic_list {
+}
+.section_top_topics .rss_list {
+	margin-top:50px;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	
+.section_top_topics .left,
+.section_top_topics .bnr_list {
+	float:none;
+	width:100%;
+}
+.section_top_topics .rss_list {
+	margin-top:30px;
+}
+
+}	/* for SP max-width: 600px */
+
+
+/*-------------------------------------------------------------
+	.section_top-topics .topic_list
+-------------------------------------------------------------*/
+
+.content .topic_list dl {
+	display: grid;
+	grid-template-columns: 8em 1fr;
+	border-top: solid 1px #ddd;
+	margin-top: 20px;
+}
+.content .topic_list dt {
+	padding: 24px 0;
+	border-bottom: solid 1px #ddd;
+	font-size: 14px;
+	font-weight: bold;
+	color: #11277A;
+}
+.content .topic_list dd {
+	padding: 24px 0;
+	border-bottom: solid 1px #ddd;
+	font-size: 14px;
+	a {
+		color: #000;
+		text-decoration: none;
+		&:hover { color: #1d50a2; }
+	}
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.content .topic_list dl {
+	grid-template-columns: 7em 1fr;
+}
+.content .topic_list dt,
+.content .topic_list dd {
+	font-size: 13px;
+}
+}	/* for SP max-width: 600px */
+
+
+/*-------------------------------------------------------------
+	.section_top-topics .rss_list
+-------------------------------------------------------------*/
+.section_top-topics .rss_list h3 {
+	font-size: 25px;
+}
+.section_top-topics .rss_list h3 span {
+	font-size: 12px;
+	margin-left: 10px;
+}
+.section_top-topics .rss_news {
+	margin-top: 20px;
+}
+.section_top-topics .rssHeader {
+	display: none;
+}
+.section_top-topics .rssBody {
+}
+.section_top-topics .rssBody ul {
+	border-top: solid 1px #ddd;
+}
+.section_top-topics .rssBody li {
+	border-bottom: solid 1px #ddd;
+	padding: 10px 0;
+}
+.section_top-topics .rssBody h5 {
+	font-size: 14px;
+	line-height: 22px;
+	font-weight: bold;
+}
+.section_top-topics .rssBody div {
+	color: #666;
+	font-size: 12px;
+	line-height: 18px;
+}
+.btn_more {
+	width: 200px;
+	margin: 0 auto;
+	margin-top: 30px;
+}
+.btn_more span {
+	text-decoration: none;
+	display: block;
+	background-color: #fff;
+	text-align: center;
+	color: #1d50a2;
+	font-size: 18px;
+	line-height: 20px;
+	font-weight: bold;
+	padding: 15px 0;
+	border: solid 1px #1d50a2;
+	cursor: pointer;
+	-webkit-transition: all 0.1s linear;
+	-ms-transition: all 0.1s linear;  
+	-moz-transition: all 0.1s linear;
+	-o-transition: all 0.1s linear;
+}
+.btn_more span:hover {
+	text-decoration: none;
+	color: #fff;
+	background-color: #1d50a2;
+}
+.btn_more.active .open {
+	display: none;
+}
+.btn_more.active .close {
+	display: block;
+}
+.btn_more .close {
+	display: none;
+}
+.rssBody .more_content ul {
+	border-top: none;
+}
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.section_top-topics .rss_list h3 {
+	font-size: 18px;
+}	
+.section_top-topics .rssBody h5 {
+	font-size: 12px;
+	line-height: 18px;
+}
+.section_top-topics .btn_more {
+	width:80%;
+	margin:0 auto;
+	margin-top:20px;
+}
+.section_top-topics .btn_more span {
+	font-size: 14px;
+	line-height: 20px;
+	padding: 10px 0;
+}
+.section_top-topics .btn_more span:hover {
+	background: #fff;
+	color: #1d50a2;
+}
+}	/* for SP max-width: 600px */

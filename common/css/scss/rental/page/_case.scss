@@ -1,0 +1,183 @@
+// ============================================
+// page/_case.scss - レンタル 施工事例ページ
+// ============================================
+
+.rnt-case {
+  padding: 72px 0;
+
+  @include tb { padding: 56px 0; }
+  @include sp { padding: 40px 0; }
+}
+
+// ── タブUI ────────────────────────────────
+.rnt-case-tabs {
+
+  &__nav {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  &__tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px;
+    border: 2px solid $color-primary;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background-color: #fff;
+    color: #555;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    position: relative;
+    z-index: 0;
+    line-height: 1.4;
+
+    & + & { margin-left: -2px; }
+
+    &:focus-visible { outline: 2px solid $color-primary; outline-offset: 2px; }
+
+    @include sp { font-size: 13px; padding: 10px 4px; }
+
+    &.is-active {
+      background-color: #E8EAF2;
+      color: $color-primary;
+      z-index: 2;
+      border-color: $color-primary;
+    }
+  }
+
+  &__panels {
+    border: 2px solid $color-primary;
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    min-height: 200px;
+  }
+
+  &__panel {
+    display: none;
+    padding: 40px;
+
+    @include sp { padding: 24px 16px; }
+
+    &.is-active {
+      display: block;
+    }
+  }
+
+  &__placeholder {
+    color: #999;
+    font-size: 14px;
+  }
+}
+
+// ── パネル内コンテンツ ─────────────────────────
+.rnt-case {
+
+  // 「よくある設置事例」見出し
+  &__heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 24px;
+    padding-bottom: 6px;
+    display: inline-block;
+    background-image: linear-gradient(transparent 65%, #f5d523 65%);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.45em;
+
+    @include sp { font-size: 15px; margin-bottom: 16px; }
+  }
+
+  // 吹き出し＋人物イラスト ラッパー（8:2）
+  &__speech-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    margin-bottom: 32px;
+
+    @include sp { flex-direction: column; gap: 20px; margin-bottom: 24px; }
+  }
+
+  // 左：吹き出しボックス（8割）
+  &__balloon {
+    flex: 8;
+    background-color: #fefbdf;
+    border: 2px solid $color-primary;
+    border-radius: 12px;
+    padding: 24px 28px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    position: relative;
+
+    @include sp { padding: 16px; font-size: 13px; }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+  }
+
+  // 右：人物イラスト（2割）
+  &__person {
+    flex: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-left: 8px;
+
+    img {
+      width: 100%;
+      max-width: 120px;
+      height: auto;
+      display: block;
+    }
+
+    @include sp {
+      padding-left: 4px;
+    }
+  }
+
+  // 下部：図解画像
+  &__balloon-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 16px;
+
+    li {
+      padding-left: 1em;
+      position: relative;
+      font-weight: 700;
+      color: $color-primary;
+      line-height: 1.8;
+
+      &::before {
+        content: '・';
+        position: absolute;
+        left: 0;
+      }
+    }
+  }
+
+  &__diagram {
+    margin-top: 8px;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // TOPに戻るボタンエリア
+  &__back {
+    margin-top: 48px;
+    text-align: center;
+
+    @include sp { margin-top: 36px; }
+  }
+}

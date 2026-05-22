@@ -1,0 +1,171 @@
+/*===============================================================
+	
+	accordion
+	
+===============================================================*/
+.accordion {
+	position:relative;
+}
+.accordion_icon {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+}
+.accordion_icon_inner {
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid #fff;
+    border-right: 2px solid #fff;
+    rotate: 45deg;
+    transition: transform 0.3s ease;
+}
+
+.accordion_title .accordion_icon {
+    transform-origin: 20px center;
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+.accordion_title.active .accordion_icon {
+    transform: rotate(0deg);
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.accordion_icon {
+	position:absolute;
+	width:20px;
+	height:20px;
+	right:13px;
+	top:13px;
+}
+.accordion_icon_inner {
+	position: relative;
+	width:20px;
+	height:20px;
+}
+.accordion_icon span {
+	display: inline-block;
+	transition: all .3s;
+	box-sizing: border-box;
+	position: absolute;
+	top:0;
+	left: 0;
+	width: 20px;
+	height: 3px;
+	background-color: #fff;
+	border-radius: 0px;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.accordion_icon {
+	position:absolute;
+	width:20px;
+	height:20px;
+	right:5px;
+	top:0px;
+}
+.accordion_icon_inner {
+	position: relative;
+	width:20px;
+	height:20px;
+}
+.accordion_icon span {
+	display: inline-block;
+	transition: all .3s;
+	box-sizing: border-box;
+	width: 20px;
+	height: 2px;
+	background-color: #9993b6;
+	border-radius: 0px;
+}
+}	/* for SP max-width: 600px */
+/*-------------------------------------------------------------
+	.accordion_title
+-------------------------------------------------------------*/
+.accordion_title {
+	background-color:#174082;
+	&:hover {
+		background-color:#174082;
+	}
+
+	position:relative;
+	height: 64px;
+    padding: 0 40px;
+	cursor:pointer;
+	display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+	h3 {
+		font-size: 24px;
+		color: #fff;
+		text-align: center;
+	}
+	.icon {
+		display:flex;
+		text-align:center;
+		color:#174082;
+		font-size:20px;
+		font-weight:bold;
+		background:#f4e228;
+		padding:4px 8px;
+		border-radius:4px;
+	}
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.accordion_title {
+}
+.accordion_title h3 {
+	font-size:15px;
+	line-height:20px;
+	padding:10px 30px 10px 10px;
+	color:#fff;
+	text-align:left;
+}
+.accordion_title .icon {
+	position:absolute;
+	top:-15px;
+	left:-10px;
+	width:50px;
+	text-align:center;
+	color:#174082;
+	font-size:12px;
+	font-weight:bold;
+	line-height:20px;
+	background:#f4e228;
+}
+}	/* for SP max-width: 600px */
+
+/*-------------------------------------------------------------
+	.accordion_body
+-------------------------------------------------------------*/
+.accordion_body	{
+	background:#eeedf1;
+	padding:35px;
+	overflow: hidden;
+}
+
+#section_jobs .accordion + .accordion {
+	margin-top: 40px;
+}
+
+.accordion_body .column {
+	width: 100%;
+}
+
+#section_jobs .accordion_body {
+	background: none;
+}
+

@@ -1,0 +1,80 @@
+/*-------------------------------------------------------------
+	section_sitemap　サイトマップ
+-------------------------------------------------------------*/
+
+.section_sitemap {
+	text-align:left;
+}
+.section_sitemap a {
+	text-decoration:none;
+	color:#000;
+}
+.section_sitemap a:hover {
+	color:#6d6886;
+}
+.section_sitemap .mainnav {
+	width:50%;
+	float:left;
+}
+.section_sitemap .mainnav > li {
+	width:90%;
+	font-size:18px;
+	line-height:25px;
+	font-weight:bold;
+	margin-top:30px;
+}
+.section_sitemap .mainnav > li a {
+	display:block;
+	padding-bottom:5px;
+	border-bottom:1px solid #000;
+}
+.section_sitemap .subnav {
+	margin-top:15px;
+	width:100%;
+}
+.section_sitemap .subnav .icon {
+	color:#6d6886;
+	width:100%;
+}
+.section_sitemap .subnav li {
+	font-size:14px;
+	line-height:20px;
+	font-weight:normal;
+	margin-top:5px;
+	
+}
+.section_sitemap .subnav li a {
+	padding-left:13px;
+	background-image: url(../images/asset/txtlink_arw.png);
+	background-position: left center;
+	background-repeat:no-repeat;
+	border-bottom:none;
+	padding-bottom:0;
+}
+
+
+@media screen and (max-width: 990px) {
+
+.section_sitemap .mainnav {
+	width:100%;
+	float:none;
+}
+.section_sitemap .mainnav li {
+	font-size:16px;
+	padding-bottom:0;
+	margin-top:10px;
+}
+.section_sitemap .subnav {
+	margin-top:0;
+}
+.section_sitemap .subnav li {
+	font-size:14px;
+	margin-top:5px;
+}
+
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	
+}

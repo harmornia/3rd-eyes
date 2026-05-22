@@ -1,0 +1,123 @@
+// ============================================
+// common/_footer.scss - レンタルページ フッター
+// ============================================
+
+.rental-footer {
+  background: #fff;
+
+  // ── メインエリア（ロゴ・会社情報） ────────────
+  &__main {
+    padding: 56px 24px 48px;
+    border-top: 1px solid #e5e5e5;
+
+    @include sp { padding: 40px 16px 32px; }
+  }
+
+  &__main-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__logo {
+    margin-bottom: 4px;
+  }
+
+  &__logo-link {
+    display: block;
+    &:hover { opacity: 0.8; }
+  }
+
+  &__logo-img {
+    height: 48px;
+    width: auto;
+
+    @include sp { height: 40px; }
+  }
+
+  &__company-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+  }
+
+  &__tagline {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+  }
+
+  // ── フッターナビゲーション（ブランドカラー背景） ──
+  &__nav {
+    background: $color-primary;
+    padding: 20px 24px;
+
+    @include sp { padding: 0; }
+  }
+
+  &__nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__nav-item {
+    position: relative;
+    list-style: none;
+
+    // 縦区切り線（PC）
+    & + &::before {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.3);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    @include sp {
+      width: 50%;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+      &::before { display: none !important; }
+    }
+  }
+
+  &__nav-link {
+    display: inline-block;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover { opacity: 0.7; }
+
+    @include sp {
+      display: block;
+      padding: 14px 8px;
+    }
+  }
+
+  // ── コピーライトバー ────────────────────────
+  &__copy {
+    background: #f7f7f7;
+    border-top: 1px solid #e5e5e5;
+    padding: 16px 24px;
+
+    @include sp { padding: 14px 16px; }
+  }
+
+  &__copy-text {
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+    margin: 0;
+  }
+}

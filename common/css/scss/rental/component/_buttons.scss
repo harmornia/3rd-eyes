@@ -1,0 +1,110 @@
+// ============================================
+// component/_buttons.scss - レンタルページ ボタン
+// ============================================
+
+// プライマリボタン（青）
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background-color: $color-primary;
+  border: 2px solid $color-primary;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $color-primary-dark;
+    border-color: $color-primary-dark;
+    color: #fff;
+    opacity: 1;
+  }
+
+  &--lg {
+    padding: 18px 48px;
+    font-size: 17px;
+  }
+}
+
+// セカンダリボタン（アウトライン）
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: bold;
+  color: $color-primary;
+  background-color: transparent;
+  border: 2px solid $color-primary;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: $color-primary;
+    color: #fff;
+    opacity: 1;
+  }
+}
+
+// イエローボタン
+.btn-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  padding: 14px 40px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+  background-color: #f5d523;
+ border: 1px solid $color-primary;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #e0c010;
+    opacity: 1;
+  }
+}
+
+// CTAボタン（オレンジ）
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  background-color: #e06b18;
+  border: 2px solid #e06b18;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #c8550f;
+    border-color: #c8550f;
+    opacity: 1;
+  }
+
+  &--lg {
+    padding: 20px 56px;
+    font-size: 18px;
+  }
+}

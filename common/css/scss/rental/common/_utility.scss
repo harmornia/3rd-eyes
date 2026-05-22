@@ -1,0 +1,51 @@
+// ============================================
+// common/_utility.scss - マージン・パディングユーティリティ
+// 命名規則: {property}{direction}-{size}
+//   property : m(margin) / p(padding)
+//   direction: t(top) / b(bottom) / l(left) / r(right) / x(left+right) / y(top+bottom) / 省略(all)
+//   size     : 0 / 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 56 / 64 (px)
+// ============================================
+
+$spacing-values: (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64);
+
+@each $v in $spacing-values {
+  // ── margin ──────────────────────────────
+  .m-#{$v}  { margin: #{$v}px !important; }
+  .mt-#{$v} { margin-top: #{$v}px !important; }
+  .mb-#{$v} { margin-bottom: #{$v}px !important; }
+  .ml-#{$v} { margin-left: #{$v}px !important; }
+  .mr-#{$v} { margin-right: #{$v}px !important; }
+  .mx-#{$v} { margin-left: #{$v}px !important; margin-right: #{$v}px !important; }
+  .my-#{$v} { margin-top: #{$v}px !important; margin-bottom: #{$v}px !important; }
+
+  // ── padding ─────────────────────────────
+  .p-#{$v}  { padding: #{$v}px !important; }
+  .pt-#{$v} { padding-top: #{$v}px !important; }
+  .pb-#{$v} { padding-bottom: #{$v}px !important; }
+  .pl-#{$v} { padding-left: #{$v}px !important; }
+  .pr-#{$v} { padding-right: #{$v}px !important; }
+  .px-#{$v} { padding-left: #{$v}px !important; padding-right: #{$v}px !important; }
+  .py-#{$v} { padding-top: #{$v}px !important; padding-bottom: #{$v}px !important; }
+}
+
+// ── auto ────────────────────────────────
+.mx-auto { margin-left: auto !important; margin-right: auto !important; }
+.ml-auto { margin-left: auto !important; }
+.mr-auto { margin-right: auto !important; }
+
+// ── コンテンツ幅制御 ─────────────────────
+// コンテンツ幅 990px（l-wrapの中でさらに絞る）
+.l-content {
+  max-width: 990px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+// 記事幅 640px（本文・テキスト中心のコンテンツ）
+.l-article {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}

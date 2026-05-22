@@ -1,0 +1,396 @@
+/*-------------------------------------------------------------
+	form_section　お問い合わせ
+-------------------------------------------------------------*/
+
+.form_content table {
+	border-top:1px solid #ddd;
+	margin:30px auto;
+}
+.form_content table th {
+	padding:20px 0;
+	font-size:16px;
+	color:#000;
+	width:200px;
+	border-bottom:1px solid #ddd;
+}
+.form_content table td {
+	padding:20px 0;
+	font-size:16px;
+	color:#000;
+	margin-left:200px;
+	line-height:30px;
+	border-bottom:1px solid #ddd;
+}
+.form_content table td {
+	padding:20px 0;
+	font-size:16px;
+	color:#000;
+	margin-left:200px;
+	line-height:30px;
+	border-bottom:1px solid #ddd;
+}
+.form_content table td input {
+	margin-right:10px;
+	color:#333;
+}
+.form_content table td label {
+	margin-right:20px;
+	cursor:pointer;
+}
+.form_content table td .post_mark {
+	margin-right:5px;
+	float:left;
+}
+.form_content .btn_white {
+	margin-top:20px;
+}
+.form_content .mark {
+	color:#c00;
+	padding-left:5px;
+}
+.form_content p .mark {
+	padding-left:0;
+}
+.form_content table td input.text_l ,
+.form_content table td input.text_m ,
+.form_content table td input.text_s {
+	padding:5px 10px;
+	background:#fff;
+	border:1px solid #ddd;
+	font-size:16px;
+	border-radius:3px; 
+	margin-right:0;
+	-webkit-border-radius:3px; 
+	-moz-border-radius:3px; 
+}
+.form_content table td input.text_l {
+	width:75%;
+}
+.form_content table td input.text_m {
+	width:50%;
+}
+.form_content table td input.text_s {
+	width:25%;
+}
+.form_content table td select {
+	font-size:100%;
+}
+.form_content table td textarea {
+	width:75%;
+	height:125px;
+	padding:5px 10px;
+	background:#fff;
+	border:1px solid #ddd;
+	font-size:16px;
+	border-radius:3px; 
+	-webkit-border-radius:3px; 
+	-moz-border-radius:3px;
+}
+.form_content table td p {
+	margin:0px 0 5px;
+}
+.form_content .notes {
+	height:300px;
+	overflow:scroll;
+	margin-top:0;
+}
+.form_content .notes h5 {
+	margin-top:20px;
+	font-weight:bold;
+}
+.form_content .notes p {
+	margin:5px 0 0 0;
+	font-size:12px;
+	line-height:18px;
+}
+.form_content .agree {
+	text-align:center;
+	margin-top:10px;
+}
+/* タブレット以下 */
+@media screen and (max-width: 940px) {
+
+.form_content p {
+	margin:0;
+	padding:0;
+}
+.form_content table {
+	width:100%;
+}
+.form_content .btn_white {
+	padding-bottom:20px;
+}
+
+}	/* for tablet max-width: 940px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+	
+.form_content p {
+	font-size:14px;
+}
+.form_content table {
+	margin:20px 0 0;
+}
+.form_content table th ,
+.form_content table td {
+	padding:10px 10px;
+	width:auto;
+	display:block;
+}
+.form_content table th {
+	font-size:14px;
+	width:auto;
+	float:none;
+	padding-bottom:5px;
+	border-bottom:none;
+}
+.form_content table td {
+	font-size:14px;
+	margin-left:0;
+	line-height:30px;
+	padding-top:0;
+}
+.form_content table td p {
+	margin:0;
+}
+.form_content .mark {
+	font-size:14px;
+	padding-left:0;
+}
+.form_content table td input.text_l ,
+.form_content table td input.text_m ,
+.form_content table td textarea {
+	width:100%;
+	font-size:14px;
+	-webkit-box-sizing:border-box;
+	box-sizing:border-box;
+}
+.form_content table td input.text_s {
+	width:auto;
+	font-size:14px;
+	-webkit-box-sizing:border-box;
+	box-sizing:border-box;
+}
+.form_content table td select {
+	width: 90%;
+}
+.form_content .notes h5 {
+	margin-top:10px;
+}
+.form_content .notes h5 + p {
+	margin-top:0;
+}
+
+}	/* for SP max-width: 600px */
+
+
+/*-------------------------------------------------------------
+	contact_form_wrap　WPForms style
+-------------------------------------------------------------*/
+.contact_intro {
+	text-align: center;
+	margin-bottom: 8px;
+	p { margin: 6px 0; font-size: 15px; }
+}
+.contact_required_note {
+	text-align: center;
+	font-size: 13px;
+	color: #c0392b;
+	margin-top: 4px;
+}
+.contact_form_wrap {
+	margin-top: 40px;
+
+	.wpforms-field-container {
+		display: flex;
+		flex-direction: column;
+	}
+	.wpforms-field {
+		display: flex;
+		align-items: flex-start;
+		padding: 24px 0;
+		border-bottom: 1px solid #eee;
+		gap: 24px;
+	}
+	.wpforms-field-label {
+		flex: 0 0 160px;
+		font-size: 14px;
+		font-weight: bold;
+		color: #333;
+		margin: 0;
+		padding-top: 12px;
+		.wpforms-required-label {
+			color: #c0392b;
+			margin-left: 2px;
+		}
+	}
+	.wpforms-field-body { flex: 1; }
+	.wpforms-field-large {
+		width: 100%;
+		height: 44px;
+		padding: 0 12px;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		font-size: 14px;
+		box-sizing: border-box;
+	}
+	.wpforms-field-small {
+		width: 160px;
+		height: 44px;
+		padding: 0 12px;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		font-size: 14px;
+		box-sizing: border-box;
+	}
+	.wpforms-field-sublabel {
+		font-size: 12px;
+		color: #666;
+		margin-bottom: 8px;
+	}
+	.wpforms-radio-group,
+	.wpforms-checkbox-group {
+		display: flex;
+		gap: 20px;
+		flex-wrap: wrap;
+		padding-top: 10px;
+		label {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 14px;
+			cursor: pointer;
+		}
+	}
+	.wpforms-field-select-wrap select {
+		height: 44px;
+		padding: 0 12px;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		font-size: 14px;
+		min-width: 240px;
+		box-sizing: border-box;
+	}
+	.wpforms-field-textarea-wrap textarea {
+		width: 100%;
+		min-height: 160px;
+		padding: 12px;
+		border: 1px solid #ddd;
+		border-radius: 4px;
+		font-size: 14px;
+		resize: vertical;
+		box-sizing: border-box;
+	}
+	.wpforms-field-note {
+		font-size: 12px;
+		color: #666;
+		margin-top: 8px;
+		line-height: 1.7;
+	}
+	.wpforms-file-upload-wrap {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-top: 10px;
+	}
+	.wpforms-file-btn {
+		display: inline-block;
+		padding: 8px 20px;
+		border: 1px solid #333;
+		border-radius: 4px;
+		font-size: 13px;
+		cursor: pointer;
+		background: #fff;
+		input[type="file"] { display: none; }
+	}
+	.wpforms-file-no-select {
+		font-size: 13px;
+		color: #999;
+	}
+	.wpforms-notes-wrap {
+		height: 200px;
+		overflow-y: scroll;
+		border: 1px solid #ddd;
+		padding: 16px;
+		font-size: 13px;
+		line-height: 1.8;
+		background: #fafafa;
+		border-radius: 4px;
+		p { margin: 0 0 8px; }
+		a { color: #11277A; }
+	}
+	.wpforms-agree-wrap {
+		margin-top: 16px;
+		label {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+			cursor: pointer;
+		}
+	}
+	.wpforms-submit-wrap {
+		margin-top: 48px;
+		text-align: center;
+		.btn_orange {
+			display: inline-block;
+			min-width: 240px;
+			margin: 0 auto;
+		}
+	}
+}
+
+.contact_tel_section {
+	padding: 40px 20px;
+}
+.contact_tel_box {
+	max-width: 800px;
+	margin: 0 auto;
+	background: #ebebeb;
+	padding: 40px 48px;
+	text-align: center;
+	border-radius: 4px;
+	.contact_tel_label {
+		font-size: 15px;
+		font-weight: bold;
+		color: #333;
+		margin-bottom: 12px;
+	}
+	.contact_tel_num {
+		font-size: 44px;
+		font-weight: bold;
+		line-height: 1.2;
+		a { color: #f07800; text-decoration: none; }
+	}
+	.contact_tel_hours {
+		font-size: 13px;
+		color: #666;
+		margin-top: 8px;
+	}
+}
+
+@media screen and (max-width: 990px) {
+	.contact_form_wrap {
+		.wpforms-field {
+			flex-direction: column;
+			gap: 6px;
+		}
+		.wpforms-field-label {
+			flex: none;
+			padding-top: 0;
+		}
+		.wpforms-field-select-wrap select {
+			width: 100%;
+		}
+	}
+}
+
+@media only screen and (max-width: 600px) {
+	.contact_tel_section { padding: 24px 16px; }
+	.contact_tel_box {
+		padding: 28px 24px;
+		.contact_tel_num { font-size: 32px; }
+	}
+}
+

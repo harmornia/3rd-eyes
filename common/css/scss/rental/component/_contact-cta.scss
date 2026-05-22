@@ -1,0 +1,92 @@
+// ============================================
+// component/_contact-cta.scss - フッター上コンタクトCTA
+// salesporta .sales-contact のデザインを BEM で再現
+// ============================================
+
+.rental-contact-cta {
+  background-color: #f0f5fa;
+  padding: 40px 20px;
+
+  // ── 内側ラッパー ─────────────────────────
+  &__inner {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  // ── ボタン2つ横並び ───────────────────────
+  &__btns {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-primary;
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+    transition: opacity 0.3s ease;
+
+    &:hover { opacity: 0.85; }
+  }
+
+  // ── 電話セクション ────────────────────────
+  &__phone {
+    margin-top: 8px;
+  }
+
+  &__phone-label {
+    font-size: 0.95rem;
+    color: #333;
+    margin: 0 0 8px;
+  }
+
+  &__phone-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__tel {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #111;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    transition: color 0.2s ease;
+
+    &:hover { color: $color-primary; opacity: 1; }
+  }
+
+  &__hours {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+  // ── レスポンシブ ──────────────────────────
+  @include sp {
+    padding: 32px 16px;
+
+    &__btn {
+      font-size: 0.9rem;
+      padding: 14px 12px;
+    }
+
+    &__tel {
+      font-size: 1.6rem;
+    }
+  }
+}

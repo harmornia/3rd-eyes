@@ -1,0 +1,52 @@
+/*===============================================================
+
+	404 NOT FOUND
+
+===============================================================*/
+.notfound {
+  text-align: center;
+}
+
+.notfound h4 {
+  margin-top: 0px;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: bold;
+}
+
+.notfound p {
+  margin-top: 20px;
+}
+
+.notfound p a {
+  text-decoration: underline;
+}
+
+.notfound ul {
+  margin-top: 10px;
+  background: #eee;
+  padding: 40px;
+}
+
+.notfound li {
+  margin-top: 10px;
+}
+
+.notfound li:first-child {
+  margin-top: 0;
+}
+
+/* タブレット以下 */
+/* for tablet max-width: 1000px */
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+  .notfound {
+    text-align: left;
+  }
+  .notfound ul {
+    padding: 20px;
+  }
+  .notfound li {
+    margin-top: 5px;
+  }
+} /* for SP max-width: 600px */

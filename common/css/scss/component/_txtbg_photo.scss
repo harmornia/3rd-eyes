@@ -1,0 +1,177 @@
+/*===============================================================
+	
+	txtbg_photo
+	
+===============================================================*/
+
+.txtbg_photo {
+	height: 280px;
+	background-color: #000;
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	padding: 0;
+	margin-top: 40px;
+}
+
+/*-------------------------------------------------------------
+	.txtbg_photo.headline	アイコン＋見出し中央揃え（DF-R）
+--------------------------------------------------------------*/
+.txtbg_photo.headline {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 12px;
+	padding: 40px 20px;
+}
+.txtbg_photo.headline h2 {
+	color: #fff;
+	font-size: 28px;
+	line-height: 1.5;
+}
+
+/*-------------------------------------------------------------
+	.headline + .circle_list	見出し＋円形リスト（データ連携）
+--------------------------------------------------------------*/
+.txtbg_photo:has(.circle_list) {
+	height: 280px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 20px;
+}
+.txtbg_photo .headline .headline_title {
+	background: url(../images/icon/data_arw.png) no-repeat center right;
+	background-size: 32px 32px;
+	color: #fff;
+	font-size: 32px;
+	width: 200px;
+	margin: 0 auto;
+}
+.txtbg_photo .circle_list {
+	display: flex;
+	justify-content: center;
+	gap: 32px;
+}
+.txtbg_photo .circle_list li {
+	width: 148px;
+	display: flex;
+	aspect-ratio: 1;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	padding: 35px 0;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	text-align: center;
+	font-size: 16px;
+	font-weight: bold;
+	color: #fff;
+	justify-content: center;
+	align-items: center;
+}
+
+/*-------------------------------------------------------------
+	checklist	チェックリスト
+--------------------------------------------------------------*/
+.txtbg_photo .checklist li {
+	color: #fff;
+	font-size: 20px;
+	font-weight: bold;
+}
+.txtbg_photo .checklist_2col {
+    gap: 0 40px;
+    padding: 80px;
+	justify-content: center;
+}
+.txtbg_photo .checklist_2col li {
+    width: calc(50% - 80px);
+}
+
+/*-------------------------------------------------------------
+	list3column	汎用3列リスト（会社概要）
+--------------------------------------------------------------*/
+.txtbg_photo .list li {
+	width: 50%;
+	float: left;
+	text-align: center;
+	font-size: 20px;
+	line-height: 40px;
+	font-weight: bold;
+	color: #fff;
+}
+.txtbg_photo .list3column {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+}
+.txtbg_photo .list3column li {
+	text-align: center;
+	font-size: 20px;
+	font-weight: bold;
+	color: #fff;
+}
+
+/* タブレット以下 */
+@media screen and (max-width: 990px) {
+.txtbg_photo .circle_list {
+	gap: 16px;
+}
+.txtbg_photo .circle_list li {
+	width: 120px;
+	font-size: 14px;
+	padding: 20px 0;
+}
+}	/* for tablet max-width: 990px */
+
+/* SP向けレイアウトの指定：～600px */
+@media only screen and (max-width: 600px) {
+.txtbg_photo {
+	padding: 20px;
+	margin-top: 24px;
+}
+.txtbg_photo:has(.circle_list) {
+	height: 220px;
+	gap: 20px;
+}
+.txtbg_photo .headline .headline_title {
+	background-size: 40px 40px;
+	font-size: 24px;
+	padding: 0;
+}
+.txtbg_photo .circle_list {
+	align-items: center;
+	gap: 10px;
+}
+.txtbg_photo .circle_list li {
+	width: 120px;
+	line-height: 1.25;
+	padding: 16px 0;
+}
+.txtbg_photo .list li {
+	width: 100%;
+	float: none;
+	font-size: 16px;
+	line-height: 30px;
+}
+.txtbg_photo .list3column {
+	flex-direction: column;
+	gap: 10px;
+}
+.txtbg_photo .list3column li {
+	font-size: 16px;
+	line-height: 30px;
+}
+.txtbg_photo .checklist_2col {
+    height: 100%;
+    gap: 0;
+    padding: 0;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.txtbg_photo .checklist_2col li {
+    width: 120px;
+}
+}	/* for SP max-width: 600px */
